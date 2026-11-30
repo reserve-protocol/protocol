@@ -5089,6 +5089,51 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
           totalIssuedAmount.mul(110).div(100)
         )
       })
+
+      it('Should forward revenue during the trading delay once fully collateralized', async () => {
+        const newDelay = 1382400 // 16 days
+        await backingManager.connect(owner).setTradingDelay(newDelay)
+
+        const backupToken = erc20s[2]
+        await assetRegistry.connect(owner).register(collateral[2].address)
+        await basketHandler
+          .connect(owner)
+          .setBackupConfig(ethers.utils.formatBytes32String('USD'), 1, [backupToken.address])
+
+        // Permissionless basket switch after a default: the trading delay applies
+        await token2.setExchangeRate(fp('0.99'))
+        await assetRegistry.refresh()
+        await basketHandler.connect(addr1).refreshBasket()
+        expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
+        await advanceTime(Number(config.warmupPeriod) + 1)
+
+        // The new basket is ready, but the backup collateral is missing
+        expect(await basketHandler.isReady()).to.equal(true)
+        expect(await basketHandler.fullyCollateralized()).to.equal(false)
+        await expect(backingManager.forwardRevenue([token2.address])).to.be.revertedWith(
+          'undercollateralized'
+        )
+        await expect(backingManager.rebalance(TradeKind.BATCH_AUCTION)).to.be.revertedWith(
+          'trading delayed'
+        )
+
+        // Restore the backing without a rebalance
+        const backupAmt = issueAmount.div(2).div(bn(10).pow(18 - (await backupToken.decimals())))
+        await backupToken.connect(owner).mint(backingManager.address, backupAmt)
+        expect(await basketHandler.fullyCollateralized()).to.equal(true)
+
+        // Revenue forwarding works, and the trading delay is still running
+        const surplus = await token2.balanceOf(backingManager.address)
+        expect(surplus).to.equal(issueAmount.div(2))
+        await expect(backingManager.forwardRevenue([token2.address])).to.emit(token2, 'Transfer')
+        expect(await token2.balanceOf(backingManager.address)).to.equal(0)
+        expect(await token2.balanceOf(rsrTrader.address)).to.equal(surplus.mul(6000).div(10000))
+        expect(await token2.balanceOf(rTokenTrader.address)).to.equal(surplus.mul(4000).div(10000))
+        expect(await rToken.totalSupply()).to.equal(issueAmount)
+        await expect(backingManager.rebalance(TradeKind.BATCH_AUCTION)).to.be.revertedWith(
+          'trading delayed'
+        )
+      })
     })
 
     context('With simple basket of ATokens and CTokens: no issued RTokens', function () {
