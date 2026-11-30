@@ -5103,7 +5103,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         // Permissionless basket switch after a default: the trading delay applies
         await token2.setExchangeRate(fp('0.99'))
         await assetRegistry.refresh()
-        await basketHandler.connect(addr1).refreshBasket()
+        await basketHandler.connect(addr1)['refreshBasket()']()
         expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
         await advanceTime(Number(config.warmupPeriod) + 1)
 

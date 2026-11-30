@@ -153,6 +153,7 @@ contract BasketHandlerP1 is ComponentP1, IBasketHandler {
     }
 
     /// Switch the basket, keeping the trading delay
+    /// Governance basket changes should call refreshBasket(true) instead
     /// Only callable directly by governance or after a default
     /// @custom:interaction OR @custom:governance
     function refreshBasket() external {

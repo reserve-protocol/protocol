@@ -76,7 +76,8 @@ export const test_proposal: ProposalBuilder = async (
       [saEthUSDCERC20Addr, wcUSDCv3ERC20Addr, cUSDTERC20Addr, daiAddr],
       [fp('0.25'), fp('0.25'), fp('0.25'), fp('0.25')]
     ),
-    await basketHandler.populateTransaction['refreshBasket()'](),
+    // From 4.3.0, governance basket changes skip the trading delay. Before 4.3.0: refreshBasket()
+    await basketHandler.populateTransaction['refreshBasket(bool)'](true),
   ]
 
   const description = 'Test proposal (swap dai into the basket)'

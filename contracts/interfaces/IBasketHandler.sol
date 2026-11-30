@@ -99,6 +99,7 @@ interface IBasketHandler is IComponent {
     function disableBasket() external;
 
     /// Switch the basket, keeping the trading delay
+    /// Governance basket changes should call refreshBasket(true) instead
     /// Only callable directly by governance or after a default
     /// @custom:governance
     /// @custom:interaction
