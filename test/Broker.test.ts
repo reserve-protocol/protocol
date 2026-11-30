@@ -1994,7 +1994,7 @@ describe(`BrokerP${IMPLEMENTATION} contract #fast`, () => {
       await basketHandler
         .connect(owner)
         .setPrimeBasket([sellTok.address, buyTok.address], [fp('0.5'), fp('0.5')])
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
 
       const MAX_ERC20_SUPPLY = bn('1e48') // from docs/solidity-style.md
 

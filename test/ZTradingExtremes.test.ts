@@ -428,7 +428,7 @@ describeExtreme(`Trading Extreme Values (${SLOW ? 'slow mode' : 'fast mode'})`, 
         primeBasket.map((c) => c.address),
         targetAmts
       )
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
       await advanceTime(Number(config.warmupPeriod) + 1)
 
       // Issue rTokens
@@ -615,7 +615,10 @@ describeExtreme(`Trading Extreme Values (${SLOW ? 'slow mode' : 'fast mode'})`, 
         primeBasket.map((token) => token.address),
         targetAmts
       )
-      await expect(basketHandler.connect(owner).refreshBasket()).to.emit(basketHandler, 'BasketSet')
+      await expect(basketHandler.connect(owner)['refreshBasket()']()).to.emit(
+        basketHandler,
+        'BasketSet'
+      )
       await advanceTime(Number(config.warmupPeriod) + 1)
 
       // Issue rTokens
@@ -824,7 +827,7 @@ describeExtreme(`Trading Extreme Values (${SLOW ? 'slow mode' : 'fast mode'})`, 
         primeBasket.slice(-1 * bkpSize).map((c) => c.address)
       )
 
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
       await advanceTime(Number(config.warmupPeriod) + 1)
 
       // Over-collateralize with RSR
@@ -852,7 +855,7 @@ describeExtreme(`Trading Extreme Values (${SLOW ? 'slow mode' : 'fast mode'})`, 
         await primeBasket[i].setExchangeRate(fp('0.001'))
       }
 
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Advance time post warmup period
       await advanceTime(Number(config.warmupPeriod) + 1)
@@ -985,7 +988,7 @@ describeExtreme(`Trading Extreme Values (${SLOW ? 'slow mode' : 'fast mode'})`, 
 
       // Set prime basket with all collateral
       await basketHandler.setPrimeBasket(primeERC20s, targetAmts)
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
       await advanceTime(Number(config.warmupPeriod) + 1)
 
       // Unregister collateral and switch basket

@@ -311,7 +311,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           initialQuantities[3],
           bn('0'),
         ]
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(2, newTokens, basketsNeededAmts, false)
 
@@ -381,7 +381,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)
 
         // Refresh basket
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(2, newTokens, newRefAmounts, false)
 
@@ -436,7 +436,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         })
 
         // Basket should not switch yet
-        expect(await basketHandler.refreshBasket())
+        expect(await basketHandler['refreshBasket()']())
 
         // Advance time post delayUntilDefault
         await advanceTime((await collateral0.delayUntilDefault()).toString())
@@ -447,7 +447,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         const newRefAmounts = [basketsNeededAmts[1], fp('0.75')]
 
         await assetRegistry.refresh()
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(3, newTokens, newRefAmounts, false)
 
@@ -493,7 +493,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           basketsNeededAmts[2],
         ]
         await assetRegistry.refresh()
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(2, newTokens, newRefAmounts, false)
 
@@ -533,7 +533,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         await collateral1.refresh()
 
         // Basket switches to empty basket
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(1, [], [], true)
 
@@ -560,7 +560,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
 
         // Unregister one of the tokens
         await assetRegistry.connect(owner).unregister(backupCollateral1.address)
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Check initial state
         expect(await basketHandler.status()).to.equal(CollateralStatus.SOUND)
@@ -597,7 +597,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           fp('0.25'),
         ]
         await assetRegistry.refresh()
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(3, newTokens, newRefAmounts, false)
 
@@ -665,7 +665,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         // Setup new basket with two tokens with different targets
         initialTokens = [token0.address, token1.address]
         await basketHandler.connect(owner).setPrimeBasket(initialTokens, [fp('0.5'), fp('0.5')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         // Advance time post warmup period - SOUND just regained
         await advanceTime(Number(config.warmupPeriod) + 1)
@@ -729,7 +729,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         const newTokens = [initialTokens[0], backupToken1.address]
         const newQuantities = [initialQuantities[0], bn('0')]
         const newRefAmounts = [fp('0.5'), fp('0.5')]
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(2, newTokens, newRefAmounts, false)
 
@@ -785,7 +785,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         })
 
         // Basket should switch to empty and defaulted
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(1, [], [], true)
 
@@ -811,7 +811,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
 
         // Setup new basket with single token
         await basketHandler.connect(owner).setPrimeBasket([token0.address], [fp('1')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         // Provide approvals
         await token0.connect(addr1).approve(rToken.address, initialBal)
@@ -842,7 +842,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
       it('Should trade if issuance paused', async () => {
         // Setup new prime basket
         await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         await main.connect(owner).pauseIssuance()
         await expect(backingManager.rebalance(TradeKind.DUTCH_AUCTION)).to.emit(
@@ -880,7 +880,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
 
         // Switch Basket
-        await expect(basketHandler.connect(owner).refreshBasket())
+        await expect(basketHandler.connect(owner)['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -925,7 +925,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
 
         // Switch Basket
-        await expect(basketHandler.connect(owner).refreshBasket())
+        await expect(basketHandler.connect(owner)['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -964,7 +964,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         })
       })
 
-      it('Should skip tradingDelay after governance basket switch', async () => {
+      it('Should skip tradingDelay after governance basket switch with skipTradingDelay', async () => {
         // Set trading delay
         const newDelay = 3600
         await backingManager.connect(owner).setTradingDelay(newDelay) // 1 hour
@@ -972,8 +972,8 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         // Setup prime basket
         await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
 
-        // Switch Basket
-        await expect(basketHandler.connect(owner).refreshBasket())
+        // Switch Basket, skipping the trading delay
+        await expect(basketHandler.connect(owner)['refreshBasket(bool)'](true))
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -1006,6 +1006,66 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         })
       })
 
+      it('Should keep tradingDelay after governance basket switch without skipTradingDelay', async () => {
+        const newDelay = 3600
+        await backingManager.connect(owner).setTradingDelay(newDelay)
+        await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
+
+        // Both forms keep the delay
+        await basketHandler.connect(owner)['refreshBasket(bool)'](true)
+        expect(await basketHandler.tradingDelayBypassed()).to.equal(true)
+        await basketHandler.connect(owner)['refreshBasket(bool)'](false)
+        expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
+        await basketHandler.connect(owner)['refreshBasket(bool)'](true)
+        await basketHandler.connect(owner)['refreshBasket()']()
+        expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
+
+        await expect(backingManager.rebalance(TradeKind.BATCH_AUCTION)).to.be.revertedWith(
+          'trading delayed'
+        )
+
+        await advanceTime(newDelay + 1)
+        await expect(backingManager.rebalance(TradeKind.BATCH_AUCTION)).to.emit(
+          backingManager,
+          'TradeStarted'
+        )
+      })
+
+      it('Should not allow non-governance to skip tradingDelay', async () => {
+        await expect(basketHandler.connect(addr1)['refreshBasket(bool)'](true)).to.be.revertedWith(
+          'basket unrefreshable'
+        )
+
+        await assetRegistry.connect(owner).register(backupCollateral1.address)
+        await basketHandler
+          .connect(owner)
+          .setBackupConfig(ethers.utils.formatBytes32String('USD'), bn(1), [backupToken1.address])
+
+        // Disabled basket: anyone can refresh, but only with the trading delay
+        await assetRegistry.connect(owner).unregister(collateral0.address)
+        await expect(basketHandler.connect(addr1)['refreshBasket(bool)'](true)).to.be.revertedWith(
+          'basket unrefreshable'
+        )
+
+        // ...and not while trading is paused or frozen
+        await main.connect(owner).pauseTrading()
+        await expect(basketHandler.connect(addr1)['refreshBasket(bool)'](false)).to.be.revertedWith(
+          'basket unrefreshable'
+        )
+        await main.connect(owner).unpauseTrading()
+        await main.connect(owner).freezeForever()
+        await expect(basketHandler.connect(addr1)['refreshBasket(bool)'](false)).to.be.revertedWith(
+          'basket unrefreshable'
+        )
+        await main.connect(owner).unfreeze()
+
+        await expect(basketHandler.connect(addr1)['refreshBasket(bool)'](false)).to.emit(
+          basketHandler,
+          'BasketSet'
+        )
+        expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
+      })
+
       it('Should delay automatic rebalance after default', async () => {
         const newDelay = 3600
         await backingManager.connect(owner).setTradingDelay(newDelay)
@@ -1020,7 +1080,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         await advanceTime((await collateral0.delayUntilDefault()).toString())
         await collateral0.refresh()
 
-        await basketHandler.connect(addr1).refreshBasket()
+        await basketHandler.connect(addr1)['refreshBasket()']()
         expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
 
         await advanceTime(config.warmupPeriod.add(1).toString())
@@ -1038,6 +1098,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
       it('Should delay automatic rebalance after governance disables basket', async () => {
         const newDelay = 3600
         await backingManager.connect(owner).setTradingDelay(newDelay)
+        await basketHandler.connect(owner)['refreshBasket(bool)'](true)
         expect(await basketHandler.tradingDelayBypassed()).to.equal(true)
 
         await assetRegistry.connect(owner).register(backupCollateral1.address)
@@ -1048,7 +1109,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         // Governance disables the basket without refreshing it
         await assetRegistry.connect(owner).unregister(collateral0.address)
 
-        await basketHandler.connect(addr1).refreshBasket()
+        await basketHandler.connect(addr1)['refreshBasket()']()
         expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
 
         await advanceTime(config.warmupPeriod.add(1).toString())
@@ -1057,12 +1118,38 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         )
       })
 
+      it('Should keep tradingDelayBypassed when a basket switch fails', async () => {
+        await basketHandler.connect(owner)['refreshBasket(bool)'](true)
+        expect(await basketHandler.tradingDelayBypassed()).to.equal(true)
+
+        // Governance disables the basket, with no backup to switch to
+        await assetRegistry.connect(owner).unregister(collateral0.address)
+        await basketHandler.connect(addr1)['refreshBasket()']()
+        expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)
+        expect(await basketHandler.tradingDelayBypassed()).to.equal(true)
+
+        // A successful permissionless switch ends the bypass
+        await assetRegistry.connect(owner).register(backupCollateral1.address)
+        await basketHandler
+          .connect(owner)
+          .setBackupConfig(ethers.utils.formatBytes32String('USD'), bn(1), [backupToken1.address])
+        await basketHandler.connect(addr1)['refreshBasket()']()
+        expect(await basketHandler.status()).to.equal(CollateralStatus.SOUND)
+        expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
+
+        // A failed governance switch does not restore it
+        await assetRegistry.connect(owner).unregister(backupCollateral1.address)
+        await basketHandler.connect(owner)['refreshBasket(bool)'](true)
+        expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)
+        expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
+      })
+
       it('Should not recollateralize when switching basket if all assets are UNPRICED', async () => {
         // Setup prime basket
         await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
 
         // Switch Basket
-        await expect(basketHandler.connect(owner).refreshBasket())
+        await expect(basketHandler.connect(owner)['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -1116,7 +1203,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           await expectRTokenPrice(rTokenAsset.address, fp('1'), ORACLE_ERROR)
 
           // Switch Basket
-          await expect(basketHandler.connect(owner).refreshBasket())
+          await expect(basketHandler.connect(owner)['refreshBasket()']())
             .to.emit(basketHandler, 'BasketSet')
             .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -1252,7 +1339,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
 
           // Switch Basket
-          await expect(basketHandler.connect(owner).refreshBasket())
+          await expect(basketHandler.connect(owner)['refreshBasket()']())
             .to.emit(basketHandler, 'BasketSet')
             .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -1360,7 +1447,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           await expectRTokenPrice(rTokenAsset.address, fp('1'), ORACLE_ERROR)
 
           // Switch Basket
-          await expect(basketHandler.connect(owner).refreshBasket())
+          await expect(basketHandler.connect(owner)['refreshBasket()']())
             .to.emit(basketHandler, 'BasketSet')
             .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -1483,7 +1570,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           await expectRTokenPrice(rTokenAsset.address, fp('1'), ORACLE_ERROR)
 
           // Switch Basket
-          await expect(basketHandler.connect(owner).refreshBasket())
+          await expect(basketHandler.connect(owner)['refreshBasket()']())
             .to.emit(basketHandler, 'BasketSet')
             .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -1615,7 +1702,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           await expectRTokenPrice(rTokenAsset.address, fp('1'), ORACLE_ERROR)
 
           // Switch Basket
-          await expect(basketHandler.connect(owner).refreshBasket())
+          await expect(basketHandler.connect(owner)['refreshBasket()']())
             .to.emit(basketHandler, 'BasketSet')
             .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -1759,7 +1846,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           expect(await stRSR.balanceOf(addr1.address)).to.equal(necessaryStake)
 
           // Switch Basket
-          await expect(basketHandler.connect(owner).refreshBasket())
+          await expect(basketHandler.connect(owner)['refreshBasket()']())
             .to.emit(basketHandler, 'BasketSet')
             .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -1946,7 +2033,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
 
           // Switch Basket
-          await expect(basketHandler.connect(owner).refreshBasket())
+          await expect(basketHandler.connect(owner)['refreshBasket()']())
             .to.emit(basketHandler, 'BasketSet')
             .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -2140,7 +2227,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
 
           // Switch Basket
-          await expect(basketHandler.connect(owner).refreshBasket())
+          await expect(basketHandler.connect(owner)['refreshBasket()']())
             .to.emit(basketHandler, 'BasketSet')
             .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -2210,7 +2297,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           // Perform swap
           await assetRegistry.connect(owner).swapRegistered(newCollateral0.address)
           expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)
-          await basketHandler.refreshBasket()
+          await basketHandler['refreshBasket()']()
           expect(await basketHandler.status()).to.equal(CollateralStatus.SOUND)
 
           // Advance time post warmup period - SOUND just regained
@@ -2242,7 +2329,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           await advanceTime((await newCollateral0.delayUntilDefault()).toString())
 
           // Confirm default and trigger basket switch
-          await basketHandler.refreshBasket()
+          await basketHandler['refreshBasket()']()
 
           // Advance time post warmup period - SOUND just regained
           await advanceTime(Number(config.warmupPeriod) + 1)
@@ -2563,7 +2650,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
 
           // Confirm default and trigger basket switch
           await assetRegistry.refresh()
-          await basketHandler.refreshBasket()
+          await basketHandler['refreshBasket()']()
 
           // Advance time post warmup period - SOUND just regained
           await advanceTime(Number(config.warmupPeriod) + 1)
@@ -2763,7 +2850,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           const newRefAmounts = [bkpTokenRefAmt, bkpTokenRefAmt]
 
           await assetRegistry.refresh()
-          await expect(basketHandler.refreshBasket())
+          await expect(basketHandler['refreshBasket()']())
             .to.emit(basketHandler, 'BasketSet')
             .withArgs(3, newTokens, newRefAmounts, false)
 
@@ -2944,7 +3031,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
 
           // Confirm default and trigger basket switch
           await assetRegistry.refresh()
-          await basketHandler.refreshBasket()
+          await basketHandler['refreshBasket()']()
 
           // Advance time post warmup period - SOUND just regained
           await advanceTime(Number(config.warmupPeriod) + 1)
@@ -3105,7 +3192,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
           await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
 
           // Switch Basket
-          await expect(basketHandler.connect(owner).refreshBasket())
+          await expect(basketHandler.connect(owner)['refreshBasket()']())
             .to.emit(basketHandler, 'BasketSet')
             .withArgs(3, [token1.address], [fp('1')], false)
 
@@ -3298,7 +3385,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
 
           // Set up rebalancing scenario
           await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
-          await basketHandler.refreshBasket()
+          await basketHandler['refreshBasket()']()
         })
 
         it('Should not trade when paused', async () => {
@@ -3774,7 +3861,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
 
         // Mark Default - Perform basket switch
         await assetRegistry.refresh()
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(2, newTokens, newRefAmounts, false)
 
@@ -4011,7 +4098,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         const newRefAmounts = [basketsNeededAmts[1], bn('0.75e18')]
 
         // Perform basket switch
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(2, newTokens, newRefAmounts, false)
 
@@ -4418,7 +4505,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         const newRefAmounts = [bn('1e18')]
 
         // Perform basket switch
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(2, newTokens, newRefAmounts, false)
 
@@ -4691,7 +4778,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         const newRefAmounts = [basketsNeededAmts[1], bn('0.375e18'), bn('0.375e18')]
 
         // Perform basket switch
-        await expect(basketHandler.refreshBasket())
+        await expect(basketHandler['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(2, newTokens, newRefAmounts, false)
 
@@ -5278,7 +5365,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
 
       // Mark Default - Perform basket switch
       await assetRegistry.refresh()
-      await expect(basketHandler.refreshBasket()).to.emit(basketHandler, 'BasketSet')
+      await expect(basketHandler['refreshBasket()']()).to.emit(basketHandler, 'BasketSet')
       await advanceTime(config.tradingDelay.toNumber())
       await advanceTime(config.warmupPeriod.toNumber())
       await advanceTime(config.batchAuctionLength.toNumber())
@@ -5376,7 +5463,7 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
 
       // Mark Default - Perform basket switch
       await assetRegistry.refresh()
-      await expect(basketHandler.refreshBasket()).to.emit(basketHandler, 'BasketSet')
+      await expect(basketHandler['refreshBasket()']()).to.emit(basketHandler, 'BasketSet')
       await advanceTime(config.tradingDelay.toNumber())
       await advanceTime(config.warmupPeriod.toNumber())
       await advanceTime(config.dutchAuctionLength.toNumber())

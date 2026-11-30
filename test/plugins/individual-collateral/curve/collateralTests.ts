@@ -1005,7 +1005,7 @@ export default function fn<X extends CurveCollateralFixtureContext>(
         await pairedERC20.connect(addr1).approve(router.address, MAX_UINT256)
         // Remove collateral from basket
         await basketHandler.connect(owner).setPrimeBasket([pairedERC20.address], [fp('1e-4')])
-        await expect(basketHandler.connect(owner).refreshBasket())
+        await expect(basketHandler.connect(owner)['refreshBasket()']())
           .to.emit(basketHandler, 'BasketSet')
           .withArgs(anyValue, [pairedERC20.address], [fp('1e-4')], false)
         await advanceToTimestamp((await getLatestBlockTimestamp()) + config.warmupPeriod.toNumber())

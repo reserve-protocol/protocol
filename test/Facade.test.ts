@@ -470,7 +470,7 @@ describe('Facade + FacadeMonitor contracts', () => {
       expect(newQuantitiesCustom[3]).to.equal(issueAmount.div(4).mul(50).div(bn('1e10')))
 
       // refreshBasket()
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
       await expect(facade.callStatic.redeem(rToken.address, issueAmount)).not.to.be.reverted
       const [prevBasketTokens, prevBasketQuantities] = await facade.callStatic.redeemCustom(
         rToken.address,
@@ -559,7 +559,7 @@ describe('Facade + FacadeMonitor contracts', () => {
     it('Should return backingOverview backing correctly when undercollateralized', async () => {
       const backingManager = await main.backingManager()
       await usdc.burn(backingManager, (await usdc.balanceOf(backingManager)).div(2))
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
       const [backing, overCollateralization] = await facade.callStatic.backingOverview(
         rToken.address
       )
@@ -582,7 +582,7 @@ describe('Facade + FacadeMonitor contracts', () => {
 
     it('Should return backingOverview backing correctly when basket collateral is UNPRICED', async () => {
       await setOraclePrice(tokenAsset.address, MAX_UINT256.div(2).sub(1))
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
       const [backing, overCollateralization] = await facade.callStatic.backingOverview(
         rToken.address
       )
@@ -857,7 +857,7 @@ describe('Facade + FacadeMonitor contracts', () => {
       await basketHandler.connect(owner).setPrimeBasket([usdc.address], [fp('1')])
 
       // Switch Basket
-      await expect(basketHandler.connect(owner).refreshBasket())
+      await expect(basketHandler.connect(owner)['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(2, [usdc.address], [fp('1')], false)
 
@@ -948,7 +948,7 @@ describe('Facade + FacadeMonitor contracts', () => {
       await basketHandler.connect(owner).setPrimeBasket([usdc.address], [fp('1')])
 
       // Switch Basket
-      await expect(basketHandler.connect(owner).refreshBasket())
+      await expect(basketHandler.connect(owner)['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(2, [usdc.address], [fp('1')], false)
 
@@ -1040,7 +1040,7 @@ describe('Facade + FacadeMonitor contracts', () => {
       await basketHandler.connect(owner).setPrimeBasket([usdc.address], [fp('1')])
 
       // Switch Basket
-      await expect(basketHandler.connect(owner).refreshBasket())
+      await expect(basketHandler.connect(owner)['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(2, [usdc.address], [fp('1')], false)
 
@@ -1110,7 +1110,7 @@ describe('Facade + FacadeMonitor contracts', () => {
         delayUntilDefault: await tokenAsset.delayUntilDefault(),
       })
       await assetRegistry.swapRegistered(largeErrDai.address)
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
       await expectValidBasketBreakdown(rToken) // should still be 25/25/25/25 split
     })
 
@@ -1208,7 +1208,7 @@ describe('Facade + FacadeMonitor contracts', () => {
         expect(await usdcAsset.status()).to.equal(CollateralStatus.DISABLED)
 
         // switch basket, removing USDC
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
         expect(await basketHandler.status()).to.equal(CollateralStatus.SOUND)
 
         // prime basket should still be all 4 tokens

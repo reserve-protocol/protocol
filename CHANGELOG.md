@@ -3,14 +3,16 @@
 # 4.3.0
 
 - Delay automatic rebalancing after a collateral default while allowing issuance against the backup basket.
-- Allow governance-triggered basket changes to rebalance without waiting for `tradingDelay`.
+- Add `BasketHandler.refreshBasket(bool skipTradingDelay)`. Governance can pass `true` to rebalance without waiting for `tradingDelay`. `refreshBasket()` keeps the delay, as before 4.3.0.
+  - Governance proposals that change the basket should call `refreshBasket(true)`. A proposal that calls `refreshBasket()` makes rebalancing wait for `tradingDelay`, so proposal tooling needs to switch once an RToken is on 4.3.0.
+  - `refreshBasket` is now overloaded. Existing calldata is unaffected, but ethers clients that load the new ABI must call it by full signature: `basketHandler['refreshBasket()']()` or `basketHandler['refreshBasket(bool)'](true)`.
+- `BackingManager.forwardRevenue()` no longer waits for `tradingDelay`. The delay only applies to rebalancing.
 - Prevent unregistering RSR.
 - Document the governance trust assumptions: governance is honest, and the Guardian cancels malicious proposals.
-- Compile `BackingManagerP1` with 100 optimizer runs so it stays under the contract size limit.
 - Compile `RTokenP1` with 145 optimizer runs so it stays under the contract size limit.
 - `RTokenP1`: call the `governance`, `notFrozen`, and `notTradingPausedOrFrozen` checks through private functions to save contract size, as `StRSRP1` does. No change to who can call what.
 - `RToken.redeemCustom()`: bound each withdrawal by a share of baskets instead of a share of RToken supply. See Rounding Changes.
-- Add the `Upgrade4_3_0` spell to upgrade eUSD, ETH+, USD3, and bsdETH from 4.2.0. The spell rotates each RTokenAsset; no other assets are redeployed. It also takes a `newTradingDelay` and sets it on the BackingManager, so each community can choose `tradingDelay` for its new meaning.
+- Add the `Upgrade4_3_0` spell to upgrade eUSD, ETH+, USD3, and bsdETH from 4.2.0. The spell rotates each RTokenAsset; no other assets are redeployed. It also takes a `newTradingDelay` and sets it on the BackingManager, so each community can choose `tradingDelay` for its new meaning. The spell requires the RToken to be SOUND and fully collateralized, RSR to be registered, and the Broker to use the DAO's TrustedFillerRegistry.
 
 ## Rounding Changes
 
@@ -18,7 +20,8 @@ These changes come from the Certora formal verification (#1283). They are new re
 
 - `FixLib.mul(x, y)`: the two-argument form now rounds down (`FLOOR`) instead of to nearest (`ROUND`). Core contracts always pass an explicit rounding mode, so this only affects facades and plugins built from 4.3.0 sources. Existing collateral plugins are not redeployed. Plugins compiled before #1283 keep `ROUND`; the `MorphoV2FiatCollateral` plugins were compiled after it and already use `FLOOR`. No deployed collateral plugin calls `safeDiv` or `safeMulDiv`.
   - Facades: `ReadFacet.backingOverview()`, `ReadFacet.basketBreakdown()`
-  - Plugins: `tryPrice()` (and therefore `price()` / `refresh()`) in `AppreciatingFiatCollateral`, `NonFiatCollateral`, and their subclasses. Also `refresh()` (`hiddenReferencePrice`) in `AppreciatingFiatCollateral`, `L2LSDCollateral`, `CTokenV3Collateral`, `CurveStableCollateral`, and their subclasses; the inner products of `PoolTokens.toRange()` and `AerodromePoolTokens.toRange()`; and the `FiatCollateral` constructor (`pegBottom` / `pegTop`)
+  - Plugins: `tryPrice()` (and therefore `price()` / `refresh()`) in `AppreciatingFiatCollateral`, `NonFiatCollateral`, and their subclasses. Also `refresh()` (`hiddenReferencePrice`) in `AppreciatingFiatCollateral`, `L2LSDCollateral`, `CTokenV3Collateral`, `CurveStableCollateral`, and their subclasses; and the `FiatCollateral` constructor (`pegBottom` / `pegTop`)
+  - `PoolTokens.toRange()` and `AerodromePoolTokens.toRange()` now round explicitly: every product rounds down for `low` and up for `high`. Before #1283 the inner products rounded to nearest.
 - `FixLib.safeDiv(a, b, rounding)`: returns `FIX_MAX` when `a == FIX_MAX`. Previously it returned `FIX_MAX * 1e18 / b`, which is below `FIX_MAX` when `b > FIX_ONE`.
   - `BasketHandler`: `price()`, `price(bool)`, `quote(uint192,RoundingMode)`, `quote(uint192,bool,RoundingMode)`, `getHistoricalBasket()`, `issuancePremium()`
   - `RToken`: `issue()`, `issueTo()`, `redeem()`, `redeemTo()`

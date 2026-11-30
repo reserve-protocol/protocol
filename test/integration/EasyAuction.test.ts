@@ -133,7 +133,7 @@ describeFork(`Gnosis EasyAuction Mainnet Forking - P${IMPLEMENTATION}`, function
 
       // Set prime basket
       await basketHandler.connect(owner).setPrimeBasket([token0.address], [fp('1')])
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
 
       // Issue
       await token0.connect(owner).mint(addr1.address, issueAmount)
@@ -592,7 +592,7 @@ describeFork(`Gnosis EasyAuction Mainnet Forking - P${IMPLEMENTATION}`, function
           token0.address,
           token1.address,
         ])
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
       await token0.mint(rsrTrader.address, issueAmount)
     })
 

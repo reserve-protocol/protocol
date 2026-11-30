@@ -136,7 +136,7 @@ describe(`The peg (target/ref) should be arbitrary - P${IMPLEMENTATION}`, () => 
         await setOraclePrice(collateral0.address, bn('1e18').mul(peg).div(fp('1'))) // 18 decimals
 
         await basketHandler.setPrimeBasket([token0.address, token1.address], [fp('1'), fp('1')])
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
         await advanceTime(config.warmupPeriod.toNumber() + 1)
 
         // Issue

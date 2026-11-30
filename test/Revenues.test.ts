@@ -1396,7 +1396,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         // Perform asset swap
         await assetRegistry.connect(owner).swapRegistered(newSellAsset.address)
         await assetRegistry.connect(owner).swapRegistered(newRSRAsset.address)
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Set rewards manually
         const amount = MAX_UINT192
@@ -1563,7 +1563,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
 
         // Perform asset swap
         await assetRegistry.connect(owner).swapRegistered(newAsset.address)
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Set f = 1
         await expect(
@@ -1769,7 +1769,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
 
         // Perform asset swap
         await assetRegistry.connect(owner).swapRegistered(newAsset.address)
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Set f = 0, avoid dropping tokens
 
@@ -1974,7 +1974,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
 
         // Perform asset swap
         await assetRegistry.connect(owner).swapRegistered(newAsset.address)
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Set f = 0.8 (0.2 for Rtoken)
         await expect(
@@ -3415,7 +3415,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
           .setPrimeBasket([token2.address, newToken.address], [fp('0.5'), fp('0.5')])
 
         // Switch basket
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         rewardAmountAAVE = bn('0.5e18')
 
@@ -3490,7 +3490,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         await basketHandler.connect(owner).setPrimeBasket([token2.address], [fp('1')])
 
         // Switch basket
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         rewardAmountAAVE = bn('0.5e18')
 
@@ -4245,7 +4245,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         await basketHandler
           .connect(owner)
           .setPrimeBasket([token2.address, token3.address], [fp('0.5'), fp('0.5')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         // Provide approvals
         await token2.connect(addr1).approve(rToken.address, initialBal)
@@ -5089,6 +5089,51 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
           totalIssuedAmount.mul(110).div(100)
         )
       })
+
+      it('Should forward revenue during the trading delay once fully collateralized', async () => {
+        const newDelay = 1382400 // 16 days
+        await backingManager.connect(owner).setTradingDelay(newDelay)
+
+        const backupToken = erc20s[2]
+        await assetRegistry.connect(owner).register(collateral[2].address)
+        await basketHandler
+          .connect(owner)
+          .setBackupConfig(ethers.utils.formatBytes32String('USD'), 1, [backupToken.address])
+
+        // Permissionless basket switch after a default: the trading delay applies
+        await token2.setExchangeRate(fp('0.99'))
+        await assetRegistry.refresh()
+        await basketHandler.connect(addr1)['refreshBasket()']()
+        expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
+        await advanceTime(Number(config.warmupPeriod) + 1)
+
+        // The new basket is ready, but the backup collateral is missing
+        expect(await basketHandler.isReady()).to.equal(true)
+        expect(await basketHandler.fullyCollateralized()).to.equal(false)
+        await expect(backingManager.forwardRevenue([token2.address])).to.be.revertedWith(
+          'undercollateralized'
+        )
+        await expect(backingManager.rebalance(TradeKind.BATCH_AUCTION)).to.be.revertedWith(
+          'trading delayed'
+        )
+
+        // Restore the backing without a rebalance
+        const backupAmt = issueAmount.div(2).div(bn(10).pow(18 - (await backupToken.decimals())))
+        await backupToken.connect(owner).mint(backingManager.address, backupAmt)
+        expect(await basketHandler.fullyCollateralized()).to.equal(true)
+
+        // Revenue forwarding works, and the trading delay is still running
+        const surplus = await token2.balanceOf(backingManager.address)
+        expect(surplus).to.equal(issueAmount.div(2))
+        await expect(backingManager.forwardRevenue([token2.address])).to.emit(token2, 'Transfer')
+        expect(await token2.balanceOf(backingManager.address)).to.equal(0)
+        expect(await token2.balanceOf(rsrTrader.address)).to.equal(surplus.mul(6000).div(10000))
+        expect(await token2.balanceOf(rTokenTrader.address)).to.equal(surplus.mul(4000).div(10000))
+        expect(await rToken.totalSupply()).to.equal(issueAmount)
+        expect(await getLatestBlockTimestamp()).to.be.lt(
+          (await basketHandler.timestamp()) + newDelay
+        )
+      })
     })
 
     context('With simple basket of ATokens and CTokens: no issued RTokens', function () {
@@ -5097,7 +5142,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         await basketHandler
           .connect(owner)
           .setPrimeBasket([token2.address, token3.address], [fp('0.5'), fp('0.5')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         // Mint some RSR
         await rsr.connect(owner).mint(addr1.address, initialBal)
@@ -5123,41 +5168,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         expect(await rToken.basketsNeeded()).to.equal(mintAmt.mul(2))
       })
 
-      it('Should forward revenue immediately after governance basket switch', async () => {
-        // Set trading delay
-        const newDelay = 3600
-        await backingManager.connect(owner).setTradingDelay(newDelay) // 1 hour
-
-        const rewardAmt = bn('100e18')
-        await token2.setRewards(backingManager.address, rewardAmt)
-        await backingManager.claimRewardsSingle(token2.address)
-        expect(await aaveToken.balanceOf(backingManager.address)).to.equal(rewardAmt)
-        expect(await aaveToken.balanceOf(rsrTrader.address)).to.equal(0)
-        expect(await aaveToken.balanceOf(rTokenTrader.address)).to.equal(0)
-
-        // Switch basket
-        await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
-        await expect(basketHandler.connect(owner).refreshBasket())
-          .to.emit(basketHandler, 'BasketSet')
-          .withArgs(3, [token1.address], [fp('1')], false)
-
-        expect(await basketHandler.tradingDelayBypassed()).to.equal(true)
-
-        // Governance basket changes do not wait for trading delay
-        await expect(backingManager.forwardRevenue([aaveToken.address])).to.emit(
-          aaveToken,
-          'Transfer'
-        )
-        expect(await aaveToken.balanceOf(backingManager.address)).to.equal(0)
-        expect(await aaveToken.balanceOf(rsrTrader.address)).to.equal(
-          rewardAmt.mul(6000).div(10000)
-        )
-        expect(await aaveToken.balanceOf(rTokenTrader.address)).to.equal(
-          rewardAmt.mul(4000).div(10000)
-        )
-      })
-
-      it('Should delay revenue forwarding after an automatic default', async () => {
+      it('Should not delay revenue forwarding after a basket switch', async () => {
         const newDelay = 3600
         await backingManager.connect(owner).setTradingDelay(newDelay)
 
@@ -5170,19 +5181,27 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         await token2.setRewards(backingManager.address, rewardAmt)
         await backingManager.claimRewardsSingle(token2.address)
 
+        // Permissionless basket switch after a default: the trading delay applies
         await token2.setExchangeRate(fp('0.99'))
         await assetRegistry.refresh()
-        await basketHandler.connect(addr1).refreshBasket()
+        await basketHandler.connect(addr1)['refreshBasket()']()
         expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
 
-        await advanceTime(Number(config.warmupPeriod) + 1)
+        // Revenue forwarding only waits for the basket to be ready
         await expect(backingManager.forwardRevenue([aaveToken.address])).to.be.revertedWith(
-          'trading delayed'
+          'basket not ready'
         )
-        await advanceTime(newDelay + 1)
+        await advanceTime(Number(config.warmupPeriod) + 1)
         await expect(backingManager.forwardRevenue([aaveToken.address])).to.emit(
           aaveToken,
           'Transfer'
+        )
+        expect(await aaveToken.balanceOf(backingManager.address)).to.equal(0)
+        expect(await aaveToken.balanceOf(rsrTrader.address)).to.equal(
+          rewardAmt.mul(6000).div(10000)
+        )
+        expect(await aaveToken.balanceOf(rTokenTrader.address)).to.equal(
+          rewardAmt.mul(4000).div(10000)
         )
       })
     })
@@ -5258,7 +5277,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
 
       // Perform asset swap
       await assetRegistry.connect(owner).swapRegistered(newAsset.address)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Set f = 0.8 (0.2 for Rtoken)
       await distributor

@@ -158,7 +158,7 @@ contract BasketHandlerP0 is ComponentP0, IBasketHandler {
 
     // === 4.3.0 ===
 
-    /// Whether the trading delay is bypassed for the current basket
+    /// Whether governance skipped the trading delay for the current basket
     bool public tradingDelayBypassed;
 
     // ==== Invariants ====
@@ -207,25 +207,41 @@ contract BasketHandlerP0 is ComponentP0, IBasketHandler {
         trackStatus();
     }
 
+    /// Switch the basket, keeping the trading delay
+    /// Governance basket changes should call refreshBasket(true) instead
+    /// Only callable directly by governance or after a default
+    /// @custom:interaction OR @custom:governance
+    function refreshBasket() external {
+        refreshBasket(false);
+    }
+
     /// Switch the basket, only callable directly by governance or after a default
+    /// @param skipTradingDelay If true, rebalancing does not wait for the trading delay.
+    ///                         Only governance can skip the trading delay.
     /// @custom:interaction OR @custom:governance
     // checks: either caller has OWNER,
-    //         or (basket is disabled after refresh and we're unpaused and unfrozen)
+    //         or (not skipTradingDelay and basket is disabled after refresh
+    //             and we're unpaused and unfrozen)
     // actions: calls assetRegistry.refresh(), then _switchBasket()
     // effects:
     //   Either: (basket' is a valid nonempty basket, without DISABLED collateral,
     //            that satisfies basketConfig) and disabled' = false
+    //            and tradingDelayBypassed' = skipTradingDelay
     //   Or no such basket exists and disabled' = true
-    function refreshBasket() external {
+    function refreshBasket(bool skipTradingDelay) public {
         main.assetRegistry().refresh();
 
-        bool isOwner = main.hasRole(OWNER, _msgSender());
         require(
-            isOwner || (lastStatus == CollateralStatus.DISABLED && !main.tradingPausedOrFrozen()),
+            main.hasRole(OWNER, _msgSender()) ||
+                (!skipTradingDelay &&
+                    lastStatus == CollateralStatus.DISABLED &&
+                    !main.tradingPausedOrFrozen()),
             "basket unrefreshable"
         );
-        tradingDelayBypassed = isOwner;
         _switchBasket();
+
+        // A failed switch keeps the current basket, so it also keeps the current bypass
+        if (!disabled) tradingDelayBypassed = skipTradingDelay;
 
         trackStatus();
     }

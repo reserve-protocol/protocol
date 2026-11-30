@@ -468,7 +468,7 @@ describe(`RTokenP${IMPLEMENTATION} contract`, () => {
 
       // Set single basket token for simplification
       await basketHandler.connect(owner).setPrimeBasket([token0.address], [fp('1')])
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
 
       // Provide approvals
       await token0.connect(addr1).approve(rToken.address, initialBal)
@@ -538,7 +538,7 @@ describe(`RTokenP${IMPLEMENTATION} contract`, () => {
 
       // Set basket
       await basketHandler.connect(owner).setPrimeBasket([token0.address], [fp('1')])
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
 
       // RToken price pre-issuance
       await expectRTokenPrice(
@@ -585,7 +585,7 @@ describe(`RTokenP${IMPLEMENTATION} contract`, () => {
 
       // Set basket
       await basketHandler.connect(owner).setPrimeBasket([token0.address], [fp('1')])
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
 
       // Provide approvals
       await token0.connect(addr1).approve(rToken.address, initialBal)
@@ -619,7 +619,7 @@ describe(`RTokenP${IMPLEMENTATION} contract`, () => {
 
       // Set basket - Single token
       await basketHandler.connect(owner).setPrimeBasket([token0.address], [fp('1')])
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
 
       // RToken price pre-issuance
       await expectRTokenPrice(
@@ -647,7 +647,7 @@ describe(`RTokenP${IMPLEMENTATION} contract`, () => {
       // Perform a basket switch
       // Set basket - Single token
       await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
 
       // Should expect maxTradeSlippage + dust losses -- remember no over-collateralization
       // available
@@ -1278,7 +1278,7 @@ describe(`RTokenP${IMPLEMENTATION} contract`, () => {
           .redeemCustom(addr1.address, fp('1'), [await basketHandler.nonce()], [fp('1')], [], [])
 
         // Cannot redeem after new reference basket
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
         expect(await basketHandler.fullyCollateralized()).to.equal(false)
         await expect(rToken.connect(addr1).redeem(1)).to.be.revertedWith(
           'partial redemption; use redeemCustom'
@@ -1618,12 +1618,12 @@ describe(`RTokenP${IMPLEMENTATION} contract`, () => {
           await backingManager.grantRTokenAllowance(erc20.address)
 
           await basketHandler.connect(owner).setPrimeBasket([erc20.address], [fp('1')])
-          await basketHandler.connect(owner).refreshBasket()
+          await basketHandler.connect(owner)['refreshBasket()']()
           const historicalNonce = await basketHandler.nonce()
           await basketHandler
             .connect(owner)
             .setPrimeBasket([erc20.address, token0.address], [fp('0.3'), fp('0.7')])
-          await basketHandler.connect(owner).refreshBasket()
+          await basketHandler.connect(owner)['refreshBasket()']()
           await advanceTime(Number(config.warmupPeriod) + 1)
 
           // Issue, leaving the BackingManager holding only what it needs
@@ -1787,7 +1787,7 @@ describe(`RTokenP${IMPLEMENTATION} contract`, () => {
         await collateral1.refresh()
         await advanceTime((await collateral1.delayUntilDefault()).toString())
         await collateral1.refresh()
-        await basketHandler.connect(addr2).refreshBasket()
+        await basketHandler.connect(addr2)['refreshBasket()']()
 
         await advanceTime(Number(config.warmupPeriod) + 1)
         await backupToken.connect(addr1).approve(rToken.address, initialBal)

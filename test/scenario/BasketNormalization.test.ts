@@ -150,7 +150,7 @@ describeP1(`Basket Normalization Test (Spell)`, () => {
         [fp('1'), fp('1')] // Initial Ratio by Quantity: 50% ETH + 50% BTC
       )
 
-      await bh.connect(owner).refreshBasket()
+      await bh.connect(owner)['refreshBasket()']()
       await advanceTime(Number(config.warmupPeriod) + 1)
 
       expect(await rToken.totalSupply()).to.equal(0)

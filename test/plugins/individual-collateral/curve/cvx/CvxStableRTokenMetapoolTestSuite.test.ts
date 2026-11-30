@@ -353,7 +353,7 @@ const collateralSpecificStatusTests = () => {
     expect(await cUSDTCollateral.status()).to.equal(2)
     expect(await collateral.status()).to.equal(1)
     await expect(collateral.refresh()).to.not.emit(collateral, 'CollateralStatusChanged')
-    await eusdBasketHandler.refreshBasket() // swaps WETH into basket in place of wstETH
+    await eusdBasketHandler['refreshBasket()']() // swaps WETH into basket in place of wstETH
     expect(await eusdBasketHandler.status()).to.equal(0)
     expect(await eusdBasketHandler.isReady()).to.equal(false)
     expect(await eusdBasketHandler.fullyCollateralized()).to.equal(false)

@@ -388,7 +388,7 @@ describeFork(`Asset Plugins - Integration - Mainnet Forking P${IMPLEMENTATION}`,
             [dai.address, stataDai.address, cDai.address],
             [fp('0.25'), fp('0.25'), fp('0.5')]
           )
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
       })
 
@@ -2131,7 +2131,7 @@ describeFork(`Asset Plugins - Integration - Mainnet Forking P${IMPLEMENTATION}`,
         }
         // Set non-empty basket
         await basketHandler.connect(owner).setPrimeBasket(newBasketERC20s, newBasketsNeededAmts)
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
 
         // Approve all balances for user
@@ -2375,7 +2375,7 @@ describeFork(`Asset Plugins - Integration - Mainnet Forking P${IMPLEMENTATION}`,
         }
         // Set non-empty basket
         await basketHandler.connect(owner).setPrimeBasket(newBasketERC20s, newBasketsNeededAmts)
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
 
         // Approve all balances for user
