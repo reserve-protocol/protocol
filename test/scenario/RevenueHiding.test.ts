@@ -131,7 +131,7 @@ describe(`RevenueHiding basket collateral (/w CTokenFiatCollateral) - P${IMPLEME
     await basketHandler
       .connect(owner)
       .setBackupConfig(ethers.utils.formatBytes32String('USD'), 1, [dai.address])
-    await basketHandler.refreshBasket()
+    await basketHandler['refreshBasket()']()
 
     // Advance time post warmup period - SOUND just regained
     await advanceTime(Number(config.warmupPeriod) + 1)
@@ -217,7 +217,7 @@ describe(`RevenueHiding basket collateral (/w CTokenFiatCollateral) - P${IMPLEME
       expect(await basketHandler.quantity(cDAI.address)).to.be.gt(initialQuantity)
 
       // Should switch to DAI at targetPerRefs of 1
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
       expect(await basketHandler.quantity(dai.address)).to.equal(fp('2'))
       expect(await basketHandler.quantity(cDAI.address)).to.equal(fp('0'))
     })

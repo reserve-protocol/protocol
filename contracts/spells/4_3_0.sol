@@ -30,8 +30,8 @@ bytes32 constant MAIN_OWNER_ROLE = bytes32("OWNER");
  * The spell rotates the RTokenAsset, keeping its maxTradeVolume. No other assets are changed.
  *
  * The spell also sets the BackingManager's tradingDelay, because its meaning changes in 4.3.0.
- * Before 4.3.0 it delays trading after every basket change. From 4.3.0 it only delays trading
- * after an emergency basket change: the permissionless refresh after a collateral default.
+ * Before 4.3.0 it delays rebalancing and revenue forwarding after every basket change. From
+ * 4.3.0 it only delays rebalancing, and governance can skip it with refreshBasket(true).
  * newTradingDelay must be at least the current tradingDelay: the delay should only increase.
  *
  * MAIN_OWNER_ROLE is automatically renounced after casting. Governance is unchanged.

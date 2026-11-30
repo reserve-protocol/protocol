@@ -3,7 +3,7 @@
 # 4.3.0
 
 - Delay automatic rebalancing after a collateral default while allowing issuance against the backup basket.
-- Allow governance-triggered basket changes to rebalance without waiting for `tradingDelay`.
+- Add `BasketHandler.refreshBasket(bool skipTradingDelay)`. Governance can pass `true` to rebalance without waiting for `tradingDelay`. `refreshBasket()` keeps the delay, as before 4.3.0.
 - `BackingManager.forwardRevenue()` no longer waits for `tradingDelay`. The delay only applies to rebalancing.
 - Prevent unregistering RSR.
 - Document the governance trust assumptions: governance is honest, and the Guardian cancels malicious proposals.

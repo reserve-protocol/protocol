@@ -608,7 +608,7 @@ describe('FacadeWrite contract', () => {
           expect(tokens).to.eql([token.address, usdc.address])
 
           // Basket switch
-          await expect(basketHandler.connect(owner).refreshBasket()).to.emit(
+          await expect(basketHandler.connect(owner)['refreshBasket()']()).to.emit(
             basketHandler,
             'BasketSet'
           )

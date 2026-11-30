@@ -132,7 +132,7 @@ describe(`Non-fiat collateral (eg WBTC) - P${IMPLEMENTATION}`, () => {
       token0.address,
       backupToken.address,
     ])
-    await basketHandler.refreshBasket()
+    await basketHandler['refreshBasket()']()
     await advanceTime(config.warmupPeriod.toNumber() + 1)
 
     await backingManager.grantRTokenAllowance(token0.address)
@@ -206,7 +206,7 @@ describe(`Non-fiat collateral (eg WBTC) - P${IMPLEMENTATION}`, () => {
 
     it('should change basket around wbtc', async () => {
       await token0.setExchangeRate(fp('0.99')) // default
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Advance time post warmup period - SOUND just regained
       await advanceTime(Number(config.warmupPeriod) + 1)
@@ -257,7 +257,7 @@ describe(`Non-fiat collateral (eg WBTC) - P${IMPLEMENTATION}`, () => {
 
     it('should be able to deregister', async () => {
       await assetRegistry.connect(owner).unregister(wbtcCollateral.address)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Should be in an undercollateralized state but SOUND
       expect(await basketHandler.fullyCollateralized()).to.equal(false)
@@ -276,7 +276,7 @@ describe(`Non-fiat collateral (eg WBTC) - P${IMPLEMENTATION}`, () => {
       await wbtcCollateral.refresh()
       expect(await wbtcCollateral.status()).to.equal(CollateralStatus.DISABLED)
 
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Should enter disabled state
       expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)

@@ -98,10 +98,18 @@ interface IBasketHandler is IComponent {
     /// @custom:protected
     function disableBasket() external;
 
-    /// Governance-controlled setter to cause a basket switch explicitly
+    /// Switch the basket, keeping the trading delay
+    /// Only callable directly by governance or after a default
     /// @custom:governance
     /// @custom:interaction
     function refreshBasket() external;
+
+    /// Switch the basket, only callable directly by governance or after a default
+    /// @param skipTradingDelay If true, rebalancing does not wait for the trading delay.
+    ///                         Only governance can skip the trading delay.
+    /// @custom:governance
+    /// @custom:interaction
+    function refreshBasket(bool skipTradingDelay) external;
 
     /// Track basket status and collateralization changes
     /// @custom:refresher
@@ -116,7 +124,7 @@ interface IBasketHandler is IComponent {
     /// @return If the basket is ready to issue and trade
     function isReady() external view returns (bool);
 
-    /// @return Whether the BackingManager's trading delay is bypassed for this basket
+    /// @return Whether governance skipped the BackingManager's trading delay for this basket
     function tradingDelayBypassed() external view returns (bool);
 
     /// Returns basket quantity rounded up, wihout any issuance premium

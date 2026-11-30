@@ -76,7 +76,7 @@ export const test_proposal: ProposalBuilder = async (
       [saEthUSDCERC20Addr, wcUSDCv3ERC20Addr, cUSDTERC20Addr, daiAddr],
       [fp('0.25'), fp('0.25'), fp('0.25'), fp('0.25')]
     ),
-    await basketHandler.populateTransaction.refreshBasket(),
+    await basketHandler.populateTransaction['refreshBasket()'](),
   ]
 
   const description = 'Test proposal (swap dai into the basket)'

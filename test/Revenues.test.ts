@@ -1396,7 +1396,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         // Perform asset swap
         await assetRegistry.connect(owner).swapRegistered(newSellAsset.address)
         await assetRegistry.connect(owner).swapRegistered(newRSRAsset.address)
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Set rewards manually
         const amount = MAX_UINT192
@@ -1563,7 +1563,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
 
         // Perform asset swap
         await assetRegistry.connect(owner).swapRegistered(newAsset.address)
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Set f = 1
         await expect(
@@ -1769,7 +1769,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
 
         // Perform asset swap
         await assetRegistry.connect(owner).swapRegistered(newAsset.address)
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Set f = 0, avoid dropping tokens
 
@@ -1974,7 +1974,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
 
         // Perform asset swap
         await assetRegistry.connect(owner).swapRegistered(newAsset.address)
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Set f = 0.8 (0.2 for Rtoken)
         await expect(
@@ -3415,7 +3415,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
           .setPrimeBasket([token2.address, newToken.address], [fp('0.5'), fp('0.5')])
 
         // Switch basket
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         rewardAmountAAVE = bn('0.5e18')
 
@@ -3490,7 +3490,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         await basketHandler.connect(owner).setPrimeBasket([token2.address], [fp('1')])
 
         // Switch basket
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         rewardAmountAAVE = bn('0.5e18')
 
@@ -4245,7 +4245,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         await basketHandler
           .connect(owner)
           .setPrimeBasket([token2.address, token3.address], [fp('0.5'), fp('0.5')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         // Provide approvals
         await token2.connect(addr1).approve(rToken.address, initialBal)
@@ -5097,7 +5097,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         await basketHandler
           .connect(owner)
           .setPrimeBasket([token2.address, token3.address], [fp('0.5'), fp('0.5')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         // Mint some RSR
         await rsr.connect(owner).mint(addr1.address, initialBal)
@@ -5139,7 +5139,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         // Permissionless basket switch after a default: the trading delay applies
         await token2.setExchangeRate(fp('0.99'))
         await assetRegistry.refresh()
-        await basketHandler.connect(addr1).refreshBasket()
+        await basketHandler.connect(addr1)['refreshBasket()']()
         expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
 
         // Revenue forwarding only waits for the basket to be ready
@@ -5232,7 +5232,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
 
       // Perform asset swap
       await assetRegistry.connect(owner).swapRegistered(newAsset.address)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Set f = 0.8 (0.2 for Rtoken)
       await distributor

@@ -269,7 +269,7 @@ describeFork(`FacadeMonitor - Integration - Mainnet Forking P${IMPLEMENTATION}`,
       beforeEach(async () => {
         // Setup basket
         await basketHandler.connect(owner).setPrimeBasket([stataDai.address], [fp('1')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
 
         // Provide approvals
@@ -497,7 +497,7 @@ describeFork(`FacadeMonitor - Integration - Mainnet Forking P${IMPLEMENTATION}`,
         // Setup basket
         await pushOracleForward(chainlinkFeed.address)
         await basketHandler.connect(owner).setPrimeBasket([stataUsdcV3.address], [fp('1')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
 
         // Provide approvals
@@ -676,7 +676,7 @@ describeFork(`FacadeMonitor - Integration - Mainnet Forking P${IMPLEMENTATION}`,
       beforeEach(async () => {
         // Setup basket
         await basketHandler.connect(owner).setPrimeBasket([cDai.address], [fp('1')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
 
         // Provide approvals
@@ -880,7 +880,7 @@ describeFork(`FacadeMonitor - Integration - Mainnet Forking P${IMPLEMENTATION}`,
         // Setup basket
         await pushOracleForward(chainlinkFeed.address)
         await basketHandler.connect(owner).setPrimeBasket([wcusdcV3.address], [fp('1')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
 
         // Provide approvals
@@ -1077,7 +1077,7 @@ describeFork(`FacadeMonitor - Integration - Mainnet Forking P${IMPLEMENTATION}`,
         // Setup basket
         await pushOracleForward(chainlinkFeed.address)
         await basketHandler.connect(owner).setPrimeBasket([wstgUsdc.address], [fp('1')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
 
         // Provide approvals
@@ -1149,7 +1149,7 @@ describeFork(`FacadeMonitor - Integration - Mainnet Forking P${IMPLEMENTATION}`,
         // Setup basket
         await pushOracleForward(chainlinkFeed.address)
         await basketHandler.connect(owner).setPrimeBasket([fUsdc.address], [fp('1')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
 
         // Provide approvals
@@ -1259,7 +1259,7 @@ describeFork(`FacadeMonitor - Integration - Mainnet Forking P${IMPLEMENTATION}`,
         // Setup basket
         await pushOracleForward(chainlinkFeed.address)
         await basketHandler.connect(owner).setPrimeBasket([maUSDC.address], [fp('1')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
 
         // Provide approvals

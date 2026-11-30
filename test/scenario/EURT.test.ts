@@ -121,7 +121,7 @@ describe(`EUR fiatcoins (eg EURT) - P${IMPLEMENTATION}`, () => {
     await assetRegistry.connect(owner).register(collateral0.address)
     await assetRegistry.connect(owner).register(eurtCollateral.address)
     await basketHandler.setPrimeBasket([token0.address, eurt.address], [fp('0.5'), fp('0.5')])
-    await basketHandler.refreshBasket()
+    await basketHandler['refreshBasket()']()
     await advanceTime(config.warmupPeriod.toNumber() + 1)
 
     await backingManager.grantRTokenAllowance(token0.address)
@@ -222,7 +222,7 @@ describe(`EUR fiatcoins (eg EURT) - P${IMPLEMENTATION}`, () => {
 
     it('should be able to deregister', async () => {
       await assetRegistry.connect(owner).unregister(eurtCollateral.address)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Should be in an undercollateralized state but SOUND
       expect(await basketHandler.fullyCollateralized()).to.equal(false)
@@ -241,7 +241,7 @@ describe(`EUR fiatcoins (eg EURT) - P${IMPLEMENTATION}`, () => {
       await eurtCollateral.refresh()
       expect(await eurtCollateral.status()).to.equal(CollateralStatus.DISABLED)
 
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Should enter disabled state
       expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)
