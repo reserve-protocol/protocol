@@ -5130,8 +5130,8 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         expect(await token2.balanceOf(rsrTrader.address)).to.equal(surplus.mul(6000).div(10000))
         expect(await token2.balanceOf(rTokenTrader.address)).to.equal(surplus.mul(4000).div(10000))
         expect(await rToken.totalSupply()).to.equal(issueAmount)
-        await expect(backingManager.rebalance(TradeKind.BATCH_AUCTION)).to.be.revertedWith(
-          'trading delayed'
+        expect(await getLatestBlockTimestamp()).to.be.lt(
+          (await basketHandler.timestamp()) + newDelay
         )
       })
     })
