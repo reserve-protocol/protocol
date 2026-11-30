@@ -189,11 +189,6 @@ contract BackingManagerP1 is TradingP1, IBackingManager {
 
         require(tradesOpen == 0, "trade open");
         require(basketHandler.isReady(), "basket not ready");
-        require(
-            block.timestamp >= basketHandler.timestamp() + tradingDelay ||
-                basketHandler.tradingDelayBypassed(),
-            "trading delayed"
-        );
         require(basketsHeld.bottom >= rToken.basketsNeeded(), "undercollateralized");
         // require(basketHandler.fullyCollateralized())
 

@@ -5123,41 +5123,7 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         expect(await rToken.basketsNeeded()).to.equal(mintAmt.mul(2))
       })
 
-      it('Should forward revenue immediately after governance basket switch', async () => {
-        // Set trading delay
-        const newDelay = 3600
-        await backingManager.connect(owner).setTradingDelay(newDelay) // 1 hour
-
-        const rewardAmt = bn('100e18')
-        await token2.setRewards(backingManager.address, rewardAmt)
-        await backingManager.claimRewardsSingle(token2.address)
-        expect(await aaveToken.balanceOf(backingManager.address)).to.equal(rewardAmt)
-        expect(await aaveToken.balanceOf(rsrTrader.address)).to.equal(0)
-        expect(await aaveToken.balanceOf(rTokenTrader.address)).to.equal(0)
-
-        // Switch basket
-        await basketHandler.connect(owner).setPrimeBasket([token1.address], [fp('1')])
-        await expect(basketHandler.connect(owner).refreshBasket())
-          .to.emit(basketHandler, 'BasketSet')
-          .withArgs(3, [token1.address], [fp('1')], false)
-
-        expect(await basketHandler.tradingDelayBypassed()).to.equal(true)
-
-        // Governance basket changes do not wait for trading delay
-        await expect(backingManager.forwardRevenue([aaveToken.address])).to.emit(
-          aaveToken,
-          'Transfer'
-        )
-        expect(await aaveToken.balanceOf(backingManager.address)).to.equal(0)
-        expect(await aaveToken.balanceOf(rsrTrader.address)).to.equal(
-          rewardAmt.mul(6000).div(10000)
-        )
-        expect(await aaveToken.balanceOf(rTokenTrader.address)).to.equal(
-          rewardAmt.mul(4000).div(10000)
-        )
-      })
-
-      it('Should delay revenue forwarding after an automatic default', async () => {
+      it('Should not delay revenue forwarding after a basket switch', async () => {
         const newDelay = 3600
         await backingManager.connect(owner).setTradingDelay(newDelay)
 
@@ -5170,19 +5136,27 @@ describe(`Revenues - P${IMPLEMENTATION}`, () => {
         await token2.setRewards(backingManager.address, rewardAmt)
         await backingManager.claimRewardsSingle(token2.address)
 
+        // Permissionless basket switch after a default: the trading delay applies
         await token2.setExchangeRate(fp('0.99'))
         await assetRegistry.refresh()
         await basketHandler.connect(addr1).refreshBasket()
         expect(await basketHandler.tradingDelayBypassed()).to.equal(false)
 
-        await advanceTime(Number(config.warmupPeriod) + 1)
+        // Revenue forwarding only waits for the basket to be ready
         await expect(backingManager.forwardRevenue([aaveToken.address])).to.be.revertedWith(
-          'trading delayed'
+          'basket not ready'
         )
-        await advanceTime(newDelay + 1)
+        await advanceTime(Number(config.warmupPeriod) + 1)
         await expect(backingManager.forwardRevenue([aaveToken.address])).to.emit(
           aaveToken,
           'Transfer'
+        )
+        expect(await aaveToken.balanceOf(backingManager.address)).to.equal(0)
+        expect(await aaveToken.balanceOf(rsrTrader.address)).to.equal(
+          rewardAmt.mul(6000).div(10000)
+        )
+        expect(await aaveToken.balanceOf(rTokenTrader.address)).to.equal(
+          rewardAmt.mul(4000).div(10000)
         )
       })
     })
