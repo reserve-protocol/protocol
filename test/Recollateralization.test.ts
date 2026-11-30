@@ -1046,6 +1046,19 @@ describe(`Recollateralization - P${IMPLEMENTATION}`, () => {
         await expect(basketHandler.connect(addr1)['refreshBasket(bool)'](true)).to.be.revertedWith(
           'basket unrefreshable'
         )
+
+        // ...and not while trading is paused or frozen
+        await main.connect(owner).pauseTrading()
+        await expect(basketHandler.connect(addr1)['refreshBasket(bool)'](false)).to.be.revertedWith(
+          'basket unrefreshable'
+        )
+        await main.connect(owner).unpauseTrading()
+        await main.connect(owner).freezeForever()
+        await expect(basketHandler.connect(addr1)['refreshBasket(bool)'](false)).to.be.revertedWith(
+          'basket unrefreshable'
+        )
+        await main.connect(owner).unfreeze()
+
         await expect(basketHandler.connect(addr1)['refreshBasket(bool)'](false)).to.emit(
           basketHandler,
           'BasketSet'
