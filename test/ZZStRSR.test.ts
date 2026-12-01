@@ -949,7 +949,7 @@ describe(`StRSRP${IMPLEMENTATION} contract`, () => {
 
         // Set not fully collateralized by changing basket
         await basketHandler.connect(owner).setPrimeBasket([token0.address], [fp('1')])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
         expect(await basketHandler.fullyCollateralized()).to.equal(false)
 
         // Withdraw
@@ -960,7 +960,7 @@ describe(`StRSRP${IMPLEMENTATION} contract`, () => {
 
         // If fully collateralized should withdraw OK  - Set back original basket
         await basketHandler.connect(owner).setPrimeBasket(erc20s, basketsNeededAmts)
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         expect(await basketHandler.fullyCollateralized()).to.equal(true)
 

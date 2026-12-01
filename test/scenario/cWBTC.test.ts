@@ -168,7 +168,7 @@ describe(`CToken of non-fiat collateral (eg cWBTC) - P${IMPLEMENTATION}`, () => 
       cWBTC.address,
       wbtc.address,
     ])
-    await basketHandler.refreshBasket()
+    await basketHandler['refreshBasket()']()
     await advanceTime(config.warmupPeriod.toNumber() + 1)
 
     await backingManager.grantRTokenAllowance(token0.address)
@@ -245,7 +245,7 @@ describe(`CToken of non-fiat collateral (eg cWBTC) - P${IMPLEMENTATION}`, () => 
 
     it('should change basket around cWBTC', async () => {
       await token0.setExchangeRate(fp('0.99')) // default
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Advance time post warmup period - SOUND just regained
       await advanceTime(Number(config.warmupPeriod) + 1)
@@ -302,7 +302,7 @@ describe(`CToken of non-fiat collateral (eg cWBTC) - P${IMPLEMENTATION}`, () => 
 
     it('should sell cWBTC for RToken after redemption rate increase', async () => {
       await cWBTC.setExchangeRate(fp('2')) // doubling of price
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
       await advanceTime(config.warmupPeriod.toNumber() + 1)
       await expect(backingManager.rebalance(TradeKind.BATCH_AUCTION)).to.be.revertedWith(
         'already collateralized'
@@ -334,7 +334,7 @@ describe(`CToken of non-fiat collateral (eg cWBTC) - P${IMPLEMENTATION}`, () => 
 
     it('should be able to deregister', async () => {
       await assetRegistry.connect(owner).unregister(cWBTCCollateral.address)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Should be in an undercollateralized state but SOUND
       expect(await basketHandler.fullyCollateralized()).to.equal(false)
@@ -344,7 +344,7 @@ describe(`CToken of non-fiat collateral (eg cWBTC) - P${IMPLEMENTATION}`, () => 
     it('should fallback from cWBTC to WBTC after fast default', async () => {
       await assetRegistry.refresh()
       await cWBTC.setExchangeRate(fp('0.99'))
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Advance time post warmup period - SOUND just regained
       await advanceTime(Number(config.warmupPeriod) + 1)
@@ -384,7 +384,7 @@ describe(`CToken of non-fiat collateral (eg cWBTC) - P${IMPLEMENTATION}`, () => 
       await assetRegistry.refresh()
       expect(await cWBTCCollateral.status()).to.equal(CollateralStatus.DISABLED)
 
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Should enter disabled state
       expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)

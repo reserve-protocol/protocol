@@ -124,7 +124,7 @@ describe(`Bad Collateral Plugin - P${IMPLEMENTATION}`, () => {
       token0.address,
       backupToken.address,
     ])
-    await basketHandler.refreshBasket()
+    await basketHandler['refreshBasket()']()
     await advanceTime(Number(config.warmupPeriod) + 1)
     await backingManager.grantRTokenAllowance(token0.address)
     await backingManager.grantRTokenAllowance(backupToken.address)

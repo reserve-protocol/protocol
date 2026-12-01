@@ -125,7 +125,7 @@ describe(`RTokenP${IMPLEMENTATION} contract`, () => {
 
       const basketAddresses: string[] = erc20s.map((erc20) => erc20.address)
       await basketHandler.connect(owner).setPrimeBasket(basketAddresses, weights)
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
       expect(await forceUpdateGetStatus()).to.equal(CollateralStatus.SOUND)
 
       for (let i = 0; i < basketAddresses.length; i++) {

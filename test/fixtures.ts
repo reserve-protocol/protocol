@@ -722,7 +722,7 @@ const makeDefaultFixture = async (setBasket: boolean): Promise<DefaultFixture> =
   if (setBasket) {
     // Set non-empty basket
     await basketHandler.connect(owner).setPrimeBasket(basketERC20s, basketsNeededAmts)
-    await basketHandler.connect(owner).refreshBasket()
+    await basketHandler.connect(owner)['refreshBasket()']()
 
     // Advance time post warmup period
     await advanceTime(Number(config.warmupPeriod) + 1)

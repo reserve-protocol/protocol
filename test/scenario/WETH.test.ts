@@ -122,7 +122,7 @@ describe(`Self-referential collateral (eg ETH via WETH) - P${IMPLEMENTATION}`, (
       token0.address,
       backupToken.address,
     ])
-    await basketHandler.refreshBasket()
+    await basketHandler['refreshBasket()']()
     await advanceTime(config.warmupPeriod.toNumber() + 1)
 
     await backingManager.grantRTokenAllowance(token0.address)
@@ -202,7 +202,7 @@ describe(`Self-referential collateral (eg ETH via WETH) - P${IMPLEMENTATION}`, (
 
     it('should change basket around WETH', async () => {
       await token0.setExchangeRate(fp('0.99')) // default
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Advance time post warmup period - SOUND just regained
       await advanceTime(Number(config.warmupPeriod) + 1)
@@ -245,7 +245,7 @@ describe(`Self-referential collateral (eg ETH via WETH) - P${IMPLEMENTATION}`, (
 
     it('should be able to deregister', async () => {
       await assetRegistry.connect(owner).unregister(wethCollateral.address)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Should be in disabled state, as there are no backups for WETH
       expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)

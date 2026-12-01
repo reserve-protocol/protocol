@@ -159,7 +159,7 @@ describe(`CToken of self-referential collateral (eg cETH) - P${IMPLEMENTATION}`,
       cETH.address,
       weth.address,
     ])
-    await basketHandler.refreshBasket()
+    await basketHandler['refreshBasket()']()
     await advanceTime(config.warmupPeriod.toNumber() + 1)
 
     await backingManager.grantRTokenAllowance(token0.address)
@@ -236,7 +236,7 @@ describe(`CToken of self-referential collateral (eg cETH) - P${IMPLEMENTATION}`,
 
     it('should change basket around cETH', async () => {
       await token0.setExchangeRate(fp('0.99')) // default
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Advance time post warmup period - SOUND just regained
       await advanceTime(Number(config.warmupPeriod) + 1)
@@ -278,7 +278,7 @@ describe(`CToken of self-referential collateral (eg cETH) - P${IMPLEMENTATION}`,
 
     it('should sell cETH for RToken after redemption rate increase', async () => {
       await cETH.setExchangeRate(fp('2')) // doubling of price
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
       await advanceTime(config.warmupPeriod.toNumber() + 1)
       await expect(backingManager.rebalance(TradeKind.BATCH_AUCTION)).to.be.revertedWith(
         'already collateralized'
@@ -309,7 +309,7 @@ describe(`CToken of self-referential collateral (eg cETH) - P${IMPLEMENTATION}`,
 
     it('should be able to deregister', async () => {
       await assetRegistry.connect(owner).unregister(cETHCollateral.address)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Should be in an undercollateralized state but SOUND
       expect(await basketHandler.fullyCollateralized()).to.equal(false)
@@ -319,7 +319,7 @@ describe(`CToken of self-referential collateral (eg cETH) - P${IMPLEMENTATION}`,
     it('should fallback from cETH to WETH after fast default', async () => {
       await cETHCollateral.refresh()
       await cETH.setExchangeRate(fp('0.99'))
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Advance time post warmup period - SOUND just regained
       await advanceTime(Number(config.warmupPeriod) + 1)

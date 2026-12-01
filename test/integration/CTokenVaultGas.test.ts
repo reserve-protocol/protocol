@@ -133,7 +133,7 @@ describe(`CTokenVault contract`, () => {
         await basketHandler
           .connect(owner)
           .setPrimeBasket([cTokenUnwrapped.address], basketsNeededAmts)
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         // Set up allowances
         await backingManager.grantRTokenAllowance(cTokenUnwrapped.address)
@@ -189,7 +189,7 @@ describe(`CTokenVault contract`, () => {
         await basketHandler
           .connect(owner)
           .setPrimeBasket([cTokenWrapped.address], basketsNeededAmts)
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         // Set up allowances
         await backingManager.grantRTokenAllowance(cTokenWrapped.address)
