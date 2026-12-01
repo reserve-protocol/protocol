@@ -117,7 +117,7 @@ describe(`Bad ERC20 - P${IMPLEMENTATION}`, () => {
       token0.address,
       backupToken.address,
     ])
-    await basketHandler.refreshBasket()
+    await basketHandler['refreshBasket()']()
     await advanceTime(config.warmupPeriod.toNumber() + 1)
     await backingManager.grantRTokenAllowance(token0.address)
     await backingManager.grantRTokenAllowance(backupToken.address)
@@ -189,7 +189,7 @@ describe(`Bad ERC20 - P${IMPLEMENTATION}`, () => {
       await setOraclePrice(collateral0.address, bn('1e7')) // default
       await assetRegistry.refresh()
       await advanceTime(DELAY_UNTIL_DEFAULT.toString())
-      await expect(basketHandler.refreshBasket())
+      await expect(basketHandler['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(2, [backupToken.address], [fp('1')], false)
       await advanceTime(config.warmupPeriod.toNumber() + 1)
@@ -225,7 +225,7 @@ describe(`Bad ERC20 - P${IMPLEMENTATION}`, () => {
     it('should be able to unregister and use RSR to recollateralize', async () => {
       await assetRegistry.connect(owner).unregister(collateral0.address)
       expect(await assetRegistry.isRegistered(collateral0.address)).to.equal(false)
-      await expect(basketHandler.refreshBasket())
+      await expect(basketHandler['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(2, [backupToken.address], [fp('1')], false)
 
@@ -287,7 +287,7 @@ describe(`Bad ERC20 - P${IMPLEMENTATION}`, () => {
       await setOraclePrice(collateral0.address, bn('1e7')) // default
       await collateral0.refresh()
       await advanceTime(DELAY_UNTIL_DEFAULT.toString())
-      await expect(basketHandler.refreshBasket())
+      await expect(basketHandler['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(2, [backupToken.address], [fp('1')], false)
 
@@ -305,7 +305,7 @@ describe(`Bad ERC20 - P${IMPLEMENTATION}`, () => {
       await setOraclePrice(collateral0.address, bn('1e7')) // default
       await collateral0.refresh()
       await advanceTime(DELAY_UNTIL_DEFAULT.toString())
-      await expect(basketHandler.refreshBasket())
+      await expect(basketHandler['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(2, [backupToken.address], [fp('1')], false)
 
@@ -364,7 +364,7 @@ describe(`Bad ERC20 - P${IMPLEMENTATION}`, () => {
     it('should be able to unregister and use RSR to recollateralize', async () => {
       await assetRegistry.connect(owner).unregister(collateral0.address)
       expect(await assetRegistry.isRegistered(collateral0.address)).to.equal(false)
-      await expect(basketHandler.refreshBasket())
+      await expect(basketHandler['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(2, [backupToken.address], [fp('1')], false)
 
@@ -411,7 +411,7 @@ describe(`Bad ERC20 - P${IMPLEMENTATION}`, () => {
           [token0.address, backupToken.address],
           [fp('0.5'), fp('0.5')]
         )
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Should launch recollateralization auction successfully
         await expect(backingManager.rebalance(TradeKind.BATCH_AUCTION))

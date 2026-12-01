@@ -215,7 +215,7 @@ describe(`Large Decimals Basket - P${IMPLEMENTATION}`, () => {
 
         // Set basket
         await basketHandler.setPrimeBasket([token.address], [targetAmt])
-        await basketHandler.connect(owner).refreshBasket()
+        await basketHandler.connect(owner)['refreshBasket()']()
 
         // Advance time post warmup period
         await advanceTime(Number(config.warmupPeriod) + 1)
@@ -692,7 +692,7 @@ describe(`Large Decimals Basket - P${IMPLEMENTATION}`, () => {
         expect(await collateral.status()).to.equal(CollateralStatus.DISABLED)
 
         // Ensure valid basket
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
 
         // Advance time post warmup period
         await advanceTime(Number(config.warmupPeriod) + 1)

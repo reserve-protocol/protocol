@@ -138,7 +138,7 @@ describe(`Linear combination of self-referential collateral - P${IMPLEMENTATION}
       [token0.address, token1.address, token2.address],
       [fp('1'), fp('3'), fp('9')] // powers of 3
     )
-    await basketHandler.refreshBasket()
+    await basketHandler['refreshBasket()']()
     await advanceTime(config.warmupPeriod.toNumber() + 1)
 
     // Mint initial balances

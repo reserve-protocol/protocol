@@ -137,7 +137,7 @@ describe(`Nested RTokens - P${IMPLEMENTATION}`, () => {
       // Set up aToken to back RToken0 and issue
       await one.assetRegistry.connect(owner).register(aTokenCollateral.address)
       await one.basketHandler.connect(owner).setPrimeBasket([staticATokenERC20.address], [fp('1')])
-      await one.basketHandler.refreshBasket()
+      await one.basketHandler['refreshBasket()']()
       await advanceTime(warmupPeriod.toNumber() + 1)
       await staticATokenERC20.connect(owner).mint(addr1.address, issueAmt)
       await staticATokenERC20.connect(addr1).approve(one.rToken.address, issueAmt)
@@ -147,7 +147,7 @@ describe(`Nested RTokens - P${IMPLEMENTATION}`, () => {
       // Set up RToken0 to back RToken1 and issue
       await two.assetRegistry.connect(owner).register(rTokenCollateral.address)
       await two.basketHandler.connect(owner).setPrimeBasket([one.rToken.address], [fp('1')])
-      await two.basketHandler.refreshBasket()
+      await two.basketHandler['refreshBasket()']()
       await advanceTime(warmupPeriod.toNumber() + 1)
       await one.rToken.connect(addr1).approve(two.rToken.address, issueAmt)
       await two.rToken.connect(addr1).issue(issueAmt)

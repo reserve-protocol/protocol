@@ -487,7 +487,7 @@ describe('Assets contracts #fast', () => {
       await basketHandler
         .connect(wallet)
         .setPrimeBasket([token.address, usdc.address], [fp('0.5'), fp('0.5')])
-      await basketHandler.connect(wallet).refreshBasket()
+      await basketHandler.connect(wallet)['refreshBasket()']()
 
       // Perform actual call and check values
       await rTokenAsset.latestPrice()
@@ -596,7 +596,7 @@ describe('Assets contracts #fast', () => {
       await basketHandler
         .connect(wallet)
         .setPrimeBasket([token.address, usdc.address], [fp('0.5'), fp('0.5')])
-      await basketHandler.connect(wallet).refreshBasket()
+      await basketHandler.connect(wallet)['refreshBasket()']()
       await expectExactPrice(rTokenAsset.address, [low1, fp('1.01')])
 
       // After launching a trade token price should not change

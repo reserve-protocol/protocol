@@ -139,7 +139,7 @@ describe(`Max Basket Size - P${IMPLEMENTATION}`, () => {
 
     // Set prime basket with all collateral
     await basketHandler.setPrimeBasket(primeERC20s, targetAmts)
-    await basketHandler.connect(owner).refreshBasket()
+    await basketHandler.connect(owner)['refreshBasket()']()
   }
 
   const makeToken = async (tokenName: string): Promise<ERC20Mock> => {
@@ -384,9 +384,9 @@ describe(`Max Basket Size - P${IMPLEMENTATION}`, () => {
 
       // Ensure valid basket
       if (REPORT_GAS) {
-        await snapshotGasCost(basketHandler.refreshBasket())
+        await snapshotGasCost(basketHandler['refreshBasket()']())
       } else {
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
       }
 
       // Advance time post warmup period - SOUND just regained
@@ -508,9 +508,9 @@ describe(`Max Basket Size - P${IMPLEMENTATION}`, () => {
 
       // Ensure valid basket
       if (REPORT_GAS) {
-        await snapshotGasCost(basketHandler.refreshBasket())
+        await snapshotGasCost(basketHandler['refreshBasket()']())
       } else {
-        await basketHandler.refreshBasket()
+        await basketHandler['refreshBasket()']()
       }
 
       // Advance time post warmup period - SOUND just regained

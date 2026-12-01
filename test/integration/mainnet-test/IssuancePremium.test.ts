@@ -187,7 +187,7 @@ describeFork(`ETH+ Issuance Premium - Mainnet Forking P${IMPLEMENTATION}`, funct
       await assetRegistry.connect(timelockSigner).swapRegistered(rTokenAsset.address)
       await basketHandler.connect(timelockSigner).setIssuancePremiumEnabled(true)
     })
-    await basketHandler.refreshBasket()
+    await basketHandler['refreshBasket()']()
     expect(await basketHandler.status()).to.equal(0)
     expect(await basketHandler.fullyCollateralized()).to.equal(true)
 

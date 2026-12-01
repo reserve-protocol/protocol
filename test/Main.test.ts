@@ -1286,7 +1286,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       const targetAmts = erc20s.map(() => fp('1').div(128))
       expect(erc20s.length).to.equal(128)
       await basketHandler.setPrimeBasket(erc20s, targetAmts)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
       expect(await basketHandler.status()).to.equal(CollateralStatus.SOUND)
       const [quoteERC20s, tokAmts] = await basketHandler.quote(fp('1'), false, 0)
       expect(quoteERC20s.length).to.equal(128)
@@ -1310,14 +1310,14 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       await assetRegistry.swapRegistered(replacementColl.address, { gasLimit: bn('1.1e6') })
       expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)
       await gasGuzzlingColl.setRevertRefPerTok(false)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
       expect(await basketHandler.status()).to.equal(CollateralStatus.SOUND)
       await assetRegistry.swapRegistered(gasGuzzlingColl.address, { gasLimit: bn('1.1e6') })
       await gasGuzzlingColl.setRevertRefPerTok(true)
       await assetRegistry.unregister(gasGuzzlingColl.address, { gasLimit: bn('1.1e6') })
       expect(await assetRegistry.isRegistered(gasGuzzlingColl.address)).to.equal(false)
       expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
       expect(await basketHandler.status()).to.equal(CollateralStatus.SOUND)
     })
 
@@ -2273,17 +2273,17 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
             [fp('0.5'), fp('0.5')],
             [ethers.utils.formatBytes32String('USD')]
           )
-        await indexBH.connect(owner).refreshBasket()
+        await indexBH.connect(owner)['refreshBasket()']()
 
         await expect(indexBH.connect(owner).setPrimeBasket([token1.address], [fp('1')]))
           .to.emit(indexBH, 'PrimeBasketSet')
           .withArgs([token1.address], [fp('1')], [ethers.utils.formatBytes32String('USD')])
-        await indexBH.connect(owner).refreshBasket()
+        await indexBH.connect(owner)['refreshBasket()']()
 
         await expect(indexBH.connect(owner).setPrimeBasket([token2.address], [fp('1')]))
           .to.emit(indexBH, 'PrimeBasketSet')
           .withArgs([token2.address], [fp('1')], [ethers.utils.formatBytes32String('USD')])
-        await indexBH.connect(owner).refreshBasket()
+        await indexBH.connect(owner)['refreshBasket()']()
 
         await expect(indexBH.connect(owner).forceSetPrimeBasket([token1.address], [fp('1')]))
           .to.emit(indexBH, 'PrimeBasketSet')
@@ -2356,7 +2356,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
             [token0.address, token1.address, token2.address, token3.address],
             [fp('0.25'), fp('0.25'), fp('0.25'), fp('0.25')]
           )
-        await indexBH.refreshBasket()
+        await indexBH['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
 
         // register backups
@@ -2459,7 +2459,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
         */
         // default usdc & refresh basket to use backup collateral
         await usdcChainlink.updateAnswer(bn('0.8e8')) // default token1
-        await indexBH.refreshBasket()
+        await indexBH['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
         expect(await indexBH.status()).to.equal(CollateralStatus.SOUND)
         expect(await indexBH.fullyCollateralized()).to.equal(false)
@@ -2596,7 +2596,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
         // default usdc & refresh basket to use backup collateral
         await usdcChainlink.updateAnswer(bn('0.8e8')) // default token1
         await daiChainlink.updateAnswer(bn('0.8e8')) // default token0, token2, token3
-        await indexBH.refreshBasket()
+        await indexBH['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
         expect(await indexBH.status()).to.equal(CollateralStatus.SOUND)
         expect(await indexBH.fullyCollateralized()).to.equal(false)
@@ -2684,7 +2684,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
         // default usdc & refresh basket to use backup collateral
         await usdcChainlink.updateAnswer(bn('0.8e8')) // default token1
         await daiChainlink.updateAnswer(bn('0.8e8')) // default token0, token2, token3
-        await indexBH.refreshBasket()
+        await indexBH['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
         expect(await indexBH.status()).to.equal(CollateralStatus.SOUND)
         expect(await indexBH.fullyCollateralized()).to.equal(false)
@@ -2749,7 +2749,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
         // default usdc & refresh basket to use backup collateral
         await usdcChainlink.updateAnswer(bn('0.8e8')) // default token1
         await daiChainlink.updateAnswer(bn('0.8e8')) // default token0, token2, token3
-        await indexBH.refreshBasket()
+        await indexBH['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
         expect(await indexBH.status()).to.equal(CollateralStatus.SOUND)
         expect(await indexBH.fullyCollateralized()).to.equal(false)
@@ -2850,7 +2850,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
         // default usdc & refresh basket to use backup collateral
         await usdcChainlink.updateAnswer(bn('0.8e8')) // default token1
         await daiChainlink.updateAnswer(bn('0.8e8')) // default token0, token2, token3
-        await indexBH.refreshBasket()
+        await indexBH['refreshBasket()']()
         await advanceTime(Number(config.warmupPeriod) + 1)
         expect(await indexBH.status()).to.equal(CollateralStatus.SOUND)
         expect(await indexBH.fullyCollateralized()).to.equal(false)
@@ -3025,14 +3025,14 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
 
     it('Should not allow to refresh basket if not OWNER when paused', async () => {
       await main.connect(owner).pauseTrading()
-      await expect(basketHandler.connect(other).refreshBasket()).to.be.revertedWith(
+      await expect(basketHandler.connect(other)['refreshBasket()']()).to.be.revertedWith(
         'basket unrefreshable'
       )
     })
 
     it('Should not allow to refresh basket if not OWNER when frozen', async () => {
       await main.connect(owner).freezeForever()
-      await expect(basketHandler.connect(other).refreshBasket()).to.be.revertedWith(
+      await expect(basketHandler.connect(other)['refreshBasket()']()).to.be.revertedWith(
         'basket unrefreshable'
       )
     })
@@ -3051,7 +3051,10 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
 
       expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)
 
-      await expect(basketHandler.connect(other).refreshBasket()).to.emit(basketHandler, 'BasketSet')
+      await expect(basketHandler.connect(other)['refreshBasket()']()).to.emit(
+        basketHandler,
+        'BasketSet'
+      )
     })
 
     it('Should allow to poke when trading paused', async () => {
@@ -3070,7 +3073,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
     })
 
     it('Should not allow to refresh basket if not OWNER when unfrozen and unpaused', async () => {
-      await expect(basketHandler.connect(other).refreshBasket()).to.be.revertedWith(
+      await expect(basketHandler.connect(other)['refreshBasket()']()).to.be.revertedWith(
         'basket unrefreshable'
       )
     })
@@ -3084,7 +3087,10 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
     it('Should allow to call refresh Basket if OWNER and paused - No changes', async () => {
       await main.connect(owner).pauseTrading()
       // Switch basket - No backup nor default
-      await expect(basketHandler.connect(owner).refreshBasket()).to.emit(basketHandler, 'BasketSet')
+      await expect(basketHandler.connect(owner)['refreshBasket()']()).to.emit(
+        basketHandler,
+        'BasketSet'
+      )
 
       // Basket remains the same in this case
       expect(await basketHandler.fullyCollateralized()).to.equal(true)
@@ -3129,7 +3135,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
 
       expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)
 
-      await expect(basketHandler.refreshBasket()).to.emit(basketHandler, 'BasketSet')
+      await expect(basketHandler['refreshBasket()']()).to.emit(basketHandler, 'BasketSet')
 
       // Basket should be 100% collateral0
       const toks = await facade.basketTokens(rToken.address)
@@ -3142,7 +3148,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
         'AssetUnregistered'
       )
 
-      await expect(basketHandler.refreshBasket())
+      await expect(basketHandler['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(2, [], [], true)
 
@@ -3207,7 +3213,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       ).to.emit(basketHandler, 'BackupConfigSet')
 
       // After basket refresh, price should increase
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Check BU price
       await expectPrice(basketHandler.address, fp('1'), ORACLE_ERROR, true)
@@ -3259,7 +3265,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       ).to.emit(basketHandler, 'BackupConfigSet')
 
       // After basket refresh, price should increase
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Check BU price
       await expectPrice(basketHandler.address, fp('1'), ORACLE_ERROR, true)
@@ -3357,7 +3363,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       await indexBH.connect(owner).setPrimeBasket([token2.address], [fp('1000')])
 
       // Change basket - valid at this point
-      await indexBH.connect(owner).refreshBasket()
+      await indexBH.connect(owner)['refreshBasket()']()
 
       // Set refPerTok = 1
       await newColl.setRate(bn(1))
@@ -3373,7 +3379,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
     it('Should handle overflow in price calculation and return [FIX_MAX, FIX_MAX] - case 2', async () => {
       // Set basket with single collateral
       await indexBH.connect(owner).setPrimeBasket([token0.address], [fp('1.1')])
-      await indexBH.refreshBasket()
+      await indexBH['refreshBasket()']()
 
       const newPrice: BigNumber = MAX_UINT192.div(bn('1e10'))
       await setOraclePrice(collateral0.address, newPrice.sub(newPrice.div(100))) // oracle error
@@ -3436,7 +3442,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       expect(await basketHandler.quantity(token3.address)).to.equal(basketsNeededAmts[3].mul(50))
 
       // Swap basket should not find valid basket because no backup config
-      await expect(basketHandler.refreshBasket())
+      await expect(basketHandler['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(1, [], [], true)
 
@@ -3461,7 +3467,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       ).to.emit(basketHandler, 'BackupConfigSet')
 
       // Swap basket should now find valid basket
-      await expect(basketHandler.refreshBasket())
+      await expect(basketHandler['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(2, [], [], false)
 
@@ -3487,7 +3493,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       expect(await basketHandler.quantity(token3.address)).to.equal(0)
 
       // Swap basket should now find valid basket
-      await expect(basketHandler.refreshBasket())
+      await expect(basketHandler['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(3, [], [], false)
 
@@ -3516,7 +3522,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       )
 
       // Should be empty basket
-      await expect(basketHandler.refreshBasket())
+      await expect(basketHandler['refreshBasket()']())
         .to.emit(basketHandler, 'BasketSet')
         .withArgs(3, [], [], true)
 
@@ -3579,7 +3585,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       await newColl.refresh()
 
       // Change basket - valid at this point
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
 
       // Set refPerTok = 0
       await newColl.setRate(bn(0))
@@ -3620,7 +3626,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       )
 
       await assetRegistry.connect(owner).swapRegistered(coll.address)
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
 
       // Set RefperTok = 0
       await token2.setExchangeRate(fp('0'))
@@ -3650,7 +3656,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       await assetRegistry.connect(owner).swapRegistered(newColl.address)
 
       // Change basket
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
 
       // New basket should be disabled since no basket backup config
       expect(await basketHandler.status()).to.equal(CollateralStatus.DISABLED)
@@ -3667,7 +3673,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       ).to.emit(basketHandler, 'BackupConfigSet')
 
       // Change basket
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
 
       // New basket should not contain token0
       const newBasket = await facade.basketTokens(rToken.address)
@@ -3694,7 +3700,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
 
       // Change basket
       expect(await basketHandler.status()).to.equal(CollateralStatus.IFFY)
-      await basketHandler.connect(owner).refreshBasket()
+      await basketHandler.connect(owner)['refreshBasket()']()
       expect(await basketHandler.status()).to.equal(CollateralStatus.SOUND)
       const [tokens] = await basketHandler.quote(fp('1'), false, 0)
       expect(tokens.length).to.equal(3)
@@ -3767,7 +3773,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
       await basketHandler
         .connect(owner)
         .forceSetPrimeBasket([token0.address, reentrantToken.address], [fp('0.5'), fp('0.5')])
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
       await advanceTime(Number(config.warmupPeriod) + 1)
 
       // register backups
@@ -4007,7 +4013,7 @@ describe(`MainP${IMPLEMENTATION} contract`, () => {
 
       // Switch basket, remove reentrant token
       await basketHandler.connect(owner).forceSetPrimeBasket([token0.address], [fp('1')])
-      await basketHandler.refreshBasket()
+      await basketHandler['refreshBasket()']()
       await advanceTime(Number(config.warmupPeriod) + 1)
 
       // Attempt reentrant calls
