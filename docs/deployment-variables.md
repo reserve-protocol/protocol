@@ -64,11 +64,11 @@ Reasonable range: 1 to 31536000
 
 Dimension: `{seconds}`
 
-The trading delay is how many seconds should pass after an emergency basket change, the permissionless refresh after a collateral default, before a trade can be opened. Basket changes made by governance skip the delay. A delay gives governance time to choose a better basket before the protocol starts rebalancing on its own. Issuance against the new basket is still allowed during the delay.
+The trading delay is how many seconds should pass after an emergency basket change, the permissionless refresh after a collateral default, before a rebalancing trade can be opened. Basket changes made by governance skip the delay. A delay gives governance time to choose a better basket before the protocol starts rebalancing on its own. It also gives bidders time to prepare, so that rebalancing auctions do not open into poor liquidity. Issuance against the new basket is still allowed during the delay, and so is revenue forwarding.
 
 The delay should be a multiple of the governance cycle, so governance has time to act before it ends. A cycle is the voting delay, the voting period, and the timelock delay: 8 days for eUSD, ETH+, USD3, and bsdETH.
 
-Before 4.3.0, the delay applied after every basket change.
+Before 4.3.0, the delay applied after every basket change, and also to revenue forwarding.
 
 Default value: 2 governance cycles (`1382400` = 16 days for an 8 day cycle)
 Reasonable range: 2 to 4 governance cycles (`1382400` to `2764800` for an 8 day cycle)
