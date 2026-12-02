@@ -18451,6 +18451,3329 @@
           }
         }
       }
+    },
+    "e414ee96a3929829e37859b595f6cd7a38cfc1fb4b41b077a06bcf9ea13a1fc5": {
+      "address": "0x542B165498FE3305e8A6737c24dD685c2fd06017",
+      "txHash": "0x7c763627381e61765e5a81c97ef9363678718fe3903b7a2be25d0e7a6ee5d6b9",
+      "layout": {
+        "solcVersion": "0.8.28",
+        "storage": [
+          {
+            "label": "_initialized",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:63",
+            "retypedFrom": "bool"
+          },
+          {
+            "label": "_initializing",
+            "offset": 1,
+            "slot": "0",
+            "type": "t_bool",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:68"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ContextUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "51",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC165Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/introspection/ERC165Upgradeable.sol:41"
+          },
+          {
+            "label": "_roles",
+            "offset": 0,
+            "slot": "101",
+            "type": "t_mapping(t_bytes32,t_struct(RoleData)3730_storage)",
+            "contract": "AccessControlUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:57"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "102",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "AccessControlUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol:260"
+          },
+          {
+            "label": "longFreezes",
+            "offset": 0,
+            "slot": "151",
+            "type": "t_mapping(t_address,t_uint256)",
+            "contract": "Auth",
+            "src": "contracts/mixins/Auth.sol:36"
+          },
+          {
+            "label": "unfreezeAt",
+            "offset": 0,
+            "slot": "152",
+            "type": "t_uint48",
+            "contract": "Auth",
+            "src": "contracts/mixins/Auth.sol:38"
+          },
+          {
+            "label": "shortFreeze",
+            "offset": 6,
+            "slot": "152",
+            "type": "t_uint48",
+            "contract": "Auth",
+            "src": "contracts/mixins/Auth.sol:39"
+          },
+          {
+            "label": "longFreeze",
+            "offset": 12,
+            "slot": "152",
+            "type": "t_uint48",
+            "contract": "Auth",
+            "src": "contracts/mixins/Auth.sol:40"
+          },
+          {
+            "label": "tradingPaused",
+            "offset": 18,
+            "slot": "152",
+            "type": "t_bool",
+            "contract": "Auth",
+            "src": "contracts/mixins/Auth.sol:45",
+            "renamedFrom": "paused"
+          },
+          {
+            "label": "issuancePaused",
+            "offset": 19,
+            "slot": "152",
+            "type": "t_bool",
+            "contract": "Auth",
+            "src": "contracts/mixins/Auth.sol:46"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "153",
+            "type": "t_array(t_uint256)48_storage",
+            "contract": "Auth",
+            "src": "contracts/mixins/Auth.sol:225"
+          },
+          {
+            "label": "rToken",
+            "offset": 0,
+            "slot": "201",
+            "type": "t_contract(IRToken)33027",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:33"
+          },
+          {
+            "label": "stRSR",
+            "offset": 0,
+            "slot": "202",
+            "type": "t_contract(IStRSR)33425",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:42"
+          },
+          {
+            "label": "assetRegistry",
+            "offset": 0,
+            "slot": "203",
+            "type": "t_contract(IAssetRegistry)30980",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:51"
+          },
+          {
+            "label": "basketHandler",
+            "offset": 0,
+            "slot": "204",
+            "type": "t_contract(IBasketHandler)31372",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:60"
+          },
+          {
+            "label": "backingManager",
+            "offset": 0,
+            "slot": "205",
+            "type": "t_contract(IBackingManager)31088",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:69"
+          },
+          {
+            "label": "distributor",
+            "offset": 0,
+            "slot": "206",
+            "type": "t_contract(IDistributor)31972",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:78"
+          },
+          {
+            "label": "rsrTrader",
+            "offset": 0,
+            "slot": "207",
+            "type": "t_contract(IRevenueTrader)33174",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:87"
+          },
+          {
+            "label": "rTokenTrader",
+            "offset": 0,
+            "slot": "208",
+            "type": "t_contract(IRevenueTrader)33174",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:96"
+          },
+          {
+            "label": "furnace",
+            "offset": 0,
+            "slot": "209",
+            "type": "t_contract(IFurnace)32304",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:105"
+          },
+          {
+            "label": "broker",
+            "offset": 0,
+            "slot": "210",
+            "type": "t_contract(IBroker)31559",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:114"
+          },
+          {
+            "label": "isComponent",
+            "offset": 0,
+            "slot": "211",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:124"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "212",
+            "type": "t_array(t_uint256)39_storage",
+            "contract": "ComponentRegistry",
+            "src": "contracts/mixins/ComponentRegistry.sol:149"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "251",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC1967UpgradeUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:169"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "301",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "UUPSUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:111"
+          },
+          {
+            "label": "rsr",
+            "offset": 0,
+            "slot": "351",
+            "type": "t_contract(IERC20)14423",
+            "contract": "MainP1",
+            "src": "contracts/p1/Main.sol:32"
+          },
+          {
+            "label": "versionRegistry",
+            "offset": 0,
+            "slot": "352",
+            "type": "t_contract(VersionRegistry)108374",
+            "contract": "MainP1",
+            "src": "contracts/p1/Main.sol:33"
+          },
+          {
+            "label": "assetPluginRegistry",
+            "offset": 0,
+            "slot": "353",
+            "type": "t_contract(AssetPluginRegistry)107823",
+            "contract": "MainP1",
+            "src": "contracts/p1/Main.sol:34"
+          },
+          {
+            "label": "daoFeeRegistry",
+            "offset": 0,
+            "slot": "354",
+            "type": "t_contract(DAOFeeRegistry)108074",
+            "contract": "MainP1",
+            "src": "contracts/p1/Main.sol:35"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "355",
+            "type": "t_array(t_uint256)46_storage",
+            "contract": "MainP1",
+            "src": "contracts/p1/Main.sol:190"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_array(t_uint256)39_storage": {
+            "label": "uint256[39]",
+            "numberOfBytes": "1248"
+          },
+          "t_array(t_uint256)46_storage": {
+            "label": "uint256[46]",
+            "numberOfBytes": "1472"
+          },
+          "t_array(t_uint256)48_storage": {
+            "label": "uint256[48]",
+            "numberOfBytes": "1536"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]",
+            "numberOfBytes": "1568"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]",
+            "numberOfBytes": "1600"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(AssetPluginRegistry)107823": {
+            "label": "contract AssetPluginRegistry",
+            "numberOfBytes": "20"
+          },
+          "t_contract(DAOFeeRegistry)108074": {
+            "label": "contract DAOFeeRegistry",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IAssetRegistry)30980": {
+            "label": "contract IAssetRegistry",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBackingManager)31088": {
+            "label": "contract IBackingManager",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBasketHandler)31372": {
+            "label": "contract IBasketHandler",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBroker)31559": {
+            "label": "contract IBroker",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IDistributor)31972": {
+            "label": "contract IDistributor",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IERC20)14423": {
+            "label": "contract IERC20",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IFurnace)32304": {
+            "label": "contract IFurnace",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IRToken)33027": {
+            "label": "contract IRToken",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IRevenueTrader)33174": {
+            "label": "contract IRevenueTrader",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IStRSR)33425": {
+            "label": "contract IStRSR",
+            "numberOfBytes": "20"
+          },
+          "t_contract(VersionRegistry)108374": {
+            "label": "contract VersionRegistry",
+            "numberOfBytes": "20"
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_uint256)": {
+            "label": "mapping(address => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_struct(RoleData)3730_storage)": {
+            "label": "mapping(bytes32 => struct AccessControlUpgradeable.RoleData)",
+            "numberOfBytes": "32"
+          },
+          "t_struct(RoleData)3730_storage": {
+            "label": "struct AccessControlUpgradeable.RoleData",
+            "members": [
+              {
+                "label": "members",
+                "type": "t_mapping(t_address,t_bool)",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "adminRole",
+                "type": "t_bytes32",
+                "offset": 0,
+                "slot": "1"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint48": {
+            "label": "uint48",
+            "numberOfBytes": "6"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        }
+      }
+    },
+    "d28294e1bb806945d7cd2cbb25a61544fe6b447e06ce88ab6fe0f695146cff46": {
+      "address": "0x9c0C62C3bA1b948fCad785a2159Be46f4eb2865d",
+      "txHash": "0x811f6c0f5ace4261da3ce37cca73cad45d56c2e42ba3db5e89a15861d8f208f8",
+      "layout": {
+        "solcVersion": "0.8.28",
+        "storage": [
+          {
+            "label": "_initialized",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:63",
+            "retypedFrom": "bool"
+          },
+          {
+            "label": "_initializing",
+            "offset": 1,
+            "slot": "0",
+            "type": "t_bool",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:68"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ContextUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "51",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC1967UpgradeUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:169"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "101",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "UUPSUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:111"
+          },
+          {
+            "label": "main",
+            "offset": 0,
+            "slot": "151",
+            "type": "t_contract(IMain)32783",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:21"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "152",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:87"
+          },
+          {
+            "label": "basketHandler",
+            "offset": 0,
+            "slot": "201",
+            "type": "t_contract(IBasketHandler)31372",
+            "contract": "AssetRegistryP1",
+            "src": "contracts/p1/AssetRegistry.sol:20"
+          },
+          {
+            "label": "backingManager",
+            "offset": 0,
+            "slot": "202",
+            "type": "t_contract(IBackingManager)31088",
+            "contract": "AssetRegistryP1",
+            "src": "contracts/p1/AssetRegistry.sol:21"
+          },
+          {
+            "label": "_erc20s",
+            "offset": 0,
+            "slot": "203",
+            "type": "t_struct(AddressSet)23167_storage",
+            "contract": "AssetRegistryP1",
+            "src": "contracts/p1/AssetRegistry.sol:24"
+          },
+          {
+            "label": "assets",
+            "offset": 0,
+            "slot": "205",
+            "type": "t_mapping(t_contract(IERC20)14423,t_contract(IAsset)30693)",
+            "contract": "AssetRegistryP1",
+            "src": "contracts/p1/AssetRegistry.sol:27"
+          },
+          {
+            "label": "lastRefresh",
+            "offset": 0,
+            "slot": "206",
+            "type": "t_uint48",
+            "contract": "AssetRegistryP1",
+            "src": "contracts/p1/AssetRegistry.sol:31"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "207",
+            "type": "t_array(t_uint256)46_storage",
+            "contract": "AssetRegistryP1",
+            "src": "contracts/p1/AssetRegistry.sol:309"
+          }
+        ],
+        "types": {
+          "t_array(t_bytes32)dyn_storage": {
+            "label": "bytes32[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_uint256)46_storage": {
+            "label": "uint256[46]",
+            "numberOfBytes": "1472"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]",
+            "numberOfBytes": "1568"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]",
+            "numberOfBytes": "1600"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(IAsset)30693": {
+            "label": "contract IAsset",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBackingManager)31088": {
+            "label": "contract IBackingManager",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBasketHandler)31372": {
+            "label": "contract IBasketHandler",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IERC20)14423": {
+            "label": "contract IERC20",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IMain)32783": {
+            "label": "contract IMain",
+            "numberOfBytes": "20"
+          },
+          "t_mapping(t_bytes32,t_uint256)": {
+            "label": "mapping(bytes32 => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_contract(IERC20)14423,t_contract(IAsset)30693)": {
+            "label": "mapping(contract IERC20 => contract IAsset)",
+            "numberOfBytes": "32"
+          },
+          "t_struct(AddressSet)23167_storage": {
+            "label": "struct EnumerableSet.AddressSet",
+            "members": [
+              {
+                "label": "_inner",
+                "type": "t_struct(Set)22852_storage",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_struct(Set)22852_storage": {
+            "label": "struct EnumerableSet.Set",
+            "members": [
+              {
+                "label": "_values",
+                "type": "t_array(t_bytes32)dyn_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_indexes",
+                "type": "t_mapping(t_bytes32,t_uint256)",
+                "offset": 0,
+                "slot": "1"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint48": {
+            "label": "uint48",
+            "numberOfBytes": "6"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        }
+      }
+    },
+    "f3dc8b9a108ccd61734060daea84d6762a80ef255a86bf079f1b4ea3f3b4cf59": {
+      "address": "0x248b2Dd7e21f9FF41b0C8EEc6C5EbD21FE83eFA0",
+      "txHash": "0x791fd8ef9d8412b33899f005364f8aa13efc0203552ff65dca567f97ba5559a3",
+      "layout": {
+        "solcVersion": "0.8.28",
+        "storage": [
+          {
+            "label": "_initialized",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:63",
+            "retypedFrom": "bool"
+          },
+          {
+            "label": "_initializing",
+            "offset": 1,
+            "slot": "0",
+            "type": "t_bool",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:68"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ContextUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "51",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC1967UpgradeUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:169"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "101",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "UUPSUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:111"
+          },
+          {
+            "label": "main",
+            "offset": 0,
+            "slot": "151",
+            "type": "t_contract(IMain)32783",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:21"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "152",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:87"
+          },
+          {
+            "label": "_status",
+            "offset": 0,
+            "slot": "201",
+            "type": "t_uint256",
+            "contract": "ReentrancyGuardUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol:38"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "202",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ReentrancyGuardUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol:88"
+          },
+          {
+            "label": "broker",
+            "offset": 0,
+            "slot": "251",
+            "type": "t_contract(IBroker)31559",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:29"
+          },
+          {
+            "label": "trades",
+            "offset": 0,
+            "slot": "252",
+            "type": "t_mapping(t_contract(IERC20)14423,t_contract(ITrade)33572)",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:32"
+          },
+          {
+            "label": "tradesOpen",
+            "offset": 0,
+            "slot": "253",
+            "type": "t_uint48",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:33"
+          },
+          {
+            "label": "maxTradeSlippage",
+            "offset": 6,
+            "slot": "253",
+            "type": "t_uint192",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:36"
+          },
+          {
+            "label": "minTradeVolume",
+            "offset": 0,
+            "slot": "254",
+            "type": "t_uint192",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:37"
+          },
+          {
+            "label": "tradesNonce",
+            "offset": 0,
+            "slot": "255",
+            "type": "t_uint256",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "256",
+            "type": "t_array(t_uint256)45_storage",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:186"
+          },
+          {
+            "label": "assetRegistry",
+            "offset": 0,
+            "slot": "301",
+            "type": "t_contract(IAssetRegistry)30980",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:25"
+          },
+          {
+            "label": "basketHandler",
+            "offset": 0,
+            "slot": "302",
+            "type": "t_contract(IBasketHandler)31372",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:26"
+          },
+          {
+            "label": "distributor",
+            "offset": 0,
+            "slot": "303",
+            "type": "t_contract(IDistributor)31972",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:27"
+          },
+          {
+            "label": "rToken",
+            "offset": 0,
+            "slot": "304",
+            "type": "t_contract(IRToken)33027",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:28"
+          },
+          {
+            "label": "rsr",
+            "offset": 0,
+            "slot": "305",
+            "type": "t_contract(IERC20)14423",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:29"
+          },
+          {
+            "label": "stRSR",
+            "offset": 0,
+            "slot": "306",
+            "type": "t_contract(IStRSR)33425",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:30"
+          },
+          {
+            "label": "rsrTrader",
+            "offset": 0,
+            "slot": "307",
+            "type": "t_contract(IRevenueTrader)33174",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:31"
+          },
+          {
+            "label": "rTokenTrader",
+            "offset": 0,
+            "slot": "308",
+            "type": "t_contract(IRevenueTrader)33174",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:32"
+          },
+          {
+            "label": "tradingDelay",
+            "offset": 20,
+            "slot": "308",
+            "type": "t_uint48",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:36"
+          },
+          {
+            "label": "backingBuffer",
+            "offset": 0,
+            "slot": "309",
+            "type": "t_uint192",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:37"
+          },
+          {
+            "label": "furnace",
+            "offset": 0,
+            "slot": "310",
+            "type": "t_contract(IFurnace)32304",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:40"
+          },
+          {
+            "label": "tradeEnd",
+            "offset": 0,
+            "slot": "311",
+            "type": "t_mapping(t_enum(TradeKind)31435,t_uint48)",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:41"
+          },
+          {
+            "label": "tokensOut",
+            "offset": 0,
+            "slot": "312",
+            "type": "t_mapping(t_contract(IERC20)14423,t_uint192)",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:44"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "313",
+            "type": "t_array(t_uint256)38_storage",
+            "contract": "BackingManagerP1",
+            "src": "contracts/p1/BackingManager.sol:363"
+          }
+        ],
+        "types": {
+          "t_array(t_uint256)38_storage": {
+            "label": "uint256[38]",
+            "numberOfBytes": "1216"
+          },
+          "t_array(t_uint256)45_storage": {
+            "label": "uint256[45]",
+            "numberOfBytes": "1440"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]",
+            "numberOfBytes": "1568"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]",
+            "numberOfBytes": "1600"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_contract(IAssetRegistry)30980": {
+            "label": "contract IAssetRegistry",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBasketHandler)31372": {
+            "label": "contract IBasketHandler",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBroker)31559": {
+            "label": "contract IBroker",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IDistributor)31972": {
+            "label": "contract IDistributor",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IERC20)14423": {
+            "label": "contract IERC20",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IFurnace)32304": {
+            "label": "contract IFurnace",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IMain)32783": {
+            "label": "contract IMain",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IRToken)33027": {
+            "label": "contract IRToken",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IRevenueTrader)33174": {
+            "label": "contract IRevenueTrader",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IStRSR)33425": {
+            "label": "contract IStRSR",
+            "numberOfBytes": "20"
+          },
+          "t_contract(ITrade)33572": {
+            "label": "contract ITrade",
+            "numberOfBytes": "20"
+          },
+          "t_enum(TradeKind)31435": {
+            "label": "enum TradeKind",
+            "members": [
+              "DUTCH_AUCTION",
+              "BATCH_AUCTION"
+            ],
+            "numberOfBytes": "1"
+          },
+          "t_mapping(t_contract(IERC20)14423,t_contract(ITrade)33572)": {
+            "label": "mapping(contract IERC20 => contract ITrade)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_contract(IERC20)14423,t_uint192)": {
+            "label": "mapping(contract IERC20 => uint192)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_enum(TradeKind)31435,t_uint48)": {
+            "label": "mapping(enum TradeKind => uint48)",
+            "numberOfBytes": "32"
+          },
+          "t_uint192": {
+            "label": "uint192",
+            "numberOfBytes": "24"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint48": {
+            "label": "uint48",
+            "numberOfBytes": "6"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        }
+      }
+    },
+    "e99f160a1787fe486387d98dec92d09fe0e5a76ecd60104b8241b57deeaf24cc": {
+      "address": "0x8703C997A84c7991f27e89fE4Aa2Ff2b2A6f4792",
+      "txHash": "0x680b259998fd6d8a1b65ea3c0bd6280c2f4abbf007b2c2cbfd47755f2e851edd",
+      "layout": {
+        "solcVersion": "0.8.28",
+        "storage": [
+          {
+            "label": "_initialized",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:63",
+            "retypedFrom": "bool"
+          },
+          {
+            "label": "_initializing",
+            "offset": 1,
+            "slot": "0",
+            "type": "t_bool",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:68"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ContextUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "51",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC1967UpgradeUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:169"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "101",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "UUPSUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:111"
+          },
+          {
+            "label": "main",
+            "offset": 0,
+            "slot": "151",
+            "type": "t_contract(IMain)32783",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:21"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "152",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:87"
+          },
+          {
+            "label": "assetRegistry",
+            "offset": 0,
+            "slot": "201",
+            "type": "t_contract(IAssetRegistry)30980",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:38"
+          },
+          {
+            "label": "backingManager",
+            "offset": 0,
+            "slot": "202",
+            "type": "t_contract(IBackingManager)31088",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:39"
+          },
+          {
+            "label": "rsr",
+            "offset": 0,
+            "slot": "203",
+            "type": "t_contract(IERC20)14423",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:40"
+          },
+          {
+            "label": "rToken",
+            "offset": 0,
+            "slot": "204",
+            "type": "t_contract(IRToken)33027",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:41"
+          },
+          {
+            "label": "stRSR",
+            "offset": 0,
+            "slot": "205",
+            "type": "t_contract(IStRSR)33425",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:42"
+          },
+          {
+            "label": "config",
+            "offset": 0,
+            "slot": "206",
+            "type": "t_struct(BasketConfig)64639_storage",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:46"
+          },
+          {
+            "label": "basket",
+            "offset": 0,
+            "slot": "210",
+            "type": "t_struct(Basket)64650_storage",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:50"
+          },
+          {
+            "label": "nonce",
+            "offset": 0,
+            "slot": "212",
+            "type": "t_uint48",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:52"
+          },
+          {
+            "label": "timestamp",
+            "offset": 6,
+            "slot": "212",
+            "type": "t_uint48",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:53"
+          },
+          {
+            "label": "disabled",
+            "offset": 12,
+            "slot": "212",
+            "type": "t_bool",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:57"
+          },
+          {
+            "label": "_targetNames",
+            "offset": 0,
+            "slot": "213",
+            "type": "t_struct(Bytes32Set)23046_storage",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:63"
+          },
+          {
+            "label": "_newBasket",
+            "offset": 0,
+            "slot": "215",
+            "type": "t_struct(Basket)64650_storage",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:64"
+          },
+          {
+            "label": "warmupPeriod",
+            "offset": 0,
+            "slot": "217",
+            "type": "t_uint48",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:70"
+          },
+          {
+            "label": "lastStatusTimestamp",
+            "offset": 6,
+            "slot": "217",
+            "type": "t_uint48",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:74"
+          },
+          {
+            "label": "lastStatus",
+            "offset": 12,
+            "slot": "217",
+            "type": "t_enum(CollateralStatus)30744",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:75"
+          },
+          {
+            "label": "basketHistory",
+            "offset": 0,
+            "slot": "218",
+            "type": "t_mapping(t_uint48,t_struct(Basket)64650_storage)",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:81"
+          },
+          {
+            "label": "_targetAmts",
+            "offset": 0,
+            "slot": "219",
+            "type": "t_struct(Bytes32ToUintMap)22628_storage",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:84"
+          },
+          {
+            "label": "reweightable",
+            "offset": 0,
+            "slot": "222",
+            "type": "t_bool",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:90"
+          },
+          {
+            "label": "lastCollateralized",
+            "offset": 1,
+            "slot": "222",
+            "type": "t_uint48",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:92"
+          },
+          {
+            "label": "enableIssuancePremium",
+            "offset": 7,
+            "slot": "222",
+            "type": "t_bool",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:97"
+          },
+          {
+            "label": "tradingDelayBypassed",
+            "offset": 8,
+            "slot": "222",
+            "type": "t_bool",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:102"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "223",
+            "type": "t_array(t_uint256)36_storage",
+            "contract": "BasketHandlerP1",
+            "src": "contracts/p1/BasketHandler.sol:811"
+          }
+        ],
+        "types": {
+          "t_array(t_bytes32)dyn_storage": {
+            "label": "bytes32[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_contract(IERC20)14423)dyn_storage": {
+            "label": "contract IERC20[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_uint256)36_storage": {
+            "label": "uint256[36]",
+            "numberOfBytes": "1152"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]",
+            "numberOfBytes": "1568"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]",
+            "numberOfBytes": "1600"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(IAssetRegistry)30980": {
+            "label": "contract IAssetRegistry",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBackingManager)31088": {
+            "label": "contract IBackingManager",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IERC20)14423": {
+            "label": "contract IERC20",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IMain)32783": {
+            "label": "contract IMain",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IRToken)33027": {
+            "label": "contract IRToken",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IStRSR)33425": {
+            "label": "contract IStRSR",
+            "numberOfBytes": "20"
+          },
+          "t_enum(CollateralStatus)30744": {
+            "label": "enum CollateralStatus",
+            "members": [
+              "SOUND",
+              "IFFY",
+              "DISABLED"
+            ],
+            "numberOfBytes": "1"
+          },
+          "t_mapping(t_bytes32,t_bytes32)": {
+            "label": "mapping(bytes32 => bytes32)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_struct(BackupConfig)64619_storage)": {
+            "label": "mapping(bytes32 => struct BackupConfig)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_uint256)": {
+            "label": "mapping(bytes32 => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_contract(IERC20)14423,t_bytes32)": {
+            "label": "mapping(contract IERC20 => bytes32)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_contract(IERC20)14423,t_uint192)": {
+            "label": "mapping(contract IERC20 => uint192)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint48,t_struct(Basket)64650_storage)": {
+            "label": "mapping(uint48 => struct Basket)",
+            "numberOfBytes": "32"
+          },
+          "t_struct(BackupConfig)64619_storage": {
+            "label": "struct BackupConfig",
+            "members": [
+              {
+                "label": "max",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "erc20s",
+                "type": "t_array(t_contract(IERC20)14423)dyn_storage",
+                "offset": 0,
+                "slot": "1"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_struct(Basket)64650_storage": {
+            "label": "struct Basket",
+            "members": [
+              {
+                "label": "erc20s",
+                "type": "t_array(t_contract(IERC20)14423)dyn_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "refAmts",
+                "type": "t_mapping(t_contract(IERC20)14423,t_uint192)",
+                "offset": 0,
+                "slot": "1"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_struct(BasketConfig)64639_storage": {
+            "label": "struct BasketConfig",
+            "members": [
+              {
+                "label": "erc20s",
+                "type": "t_array(t_contract(IERC20)14423)dyn_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "targetAmts",
+                "type": "t_mapping(t_contract(IERC20)14423,t_uint192)",
+                "offset": 0,
+                "slot": "1"
+              },
+              {
+                "label": "targetNames",
+                "type": "t_mapping(t_contract(IERC20)14423,t_bytes32)",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "backups",
+                "type": "t_mapping(t_bytes32,t_struct(BackupConfig)64619_storage)",
+                "offset": 0,
+                "slot": "3"
+              }
+            ],
+            "numberOfBytes": "128"
+          },
+          "t_struct(Bytes32Set)23046_storage": {
+            "label": "struct EnumerableSet.Bytes32Set",
+            "members": [
+              {
+                "label": "_inner",
+                "type": "t_struct(Set)22852_storage",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_struct(Bytes32ToBytes32Map)21599_storage": {
+            "label": "struct EnumerableMap.Bytes32ToBytes32Map",
+            "members": [
+              {
+                "label": "_keys",
+                "type": "t_struct(Bytes32Set)23046_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_values",
+                "type": "t_mapping(t_bytes32,t_bytes32)",
+                "offset": 0,
+                "slot": "2"
+              }
+            ],
+            "numberOfBytes": "96"
+          },
+          "t_struct(Bytes32ToUintMap)22628_storage": {
+            "label": "struct EnumerableMap.Bytes32ToUintMap",
+            "members": [
+              {
+                "label": "_inner",
+                "type": "t_struct(Bytes32ToBytes32Map)21599_storage",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "96"
+          },
+          "t_struct(Set)22852_storage": {
+            "label": "struct EnumerableSet.Set",
+            "members": [
+              {
+                "label": "_values",
+                "type": "t_array(t_bytes32)dyn_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_indexes",
+                "type": "t_mapping(t_bytes32,t_uint256)",
+                "offset": 0,
+                "slot": "1"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_uint192": {
+            "label": "uint192",
+            "numberOfBytes": "24"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint48": {
+            "label": "uint48",
+            "numberOfBytes": "6"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        }
+      }
+    },
+    "a8a4a90af020c41adce726d72df04171025099dda9729c8811ecacce7d58306a": {
+      "address": "0xd12eD9cc26f4FB523030f266e7fFe96fd68CC880",
+      "txHash": "0xfbec12bde7106753b5fb3aa865664d6a0ee55f3405fdd93400db38a726f0f973",
+      "layout": {
+        "solcVersion": "0.8.28",
+        "storage": [
+          {
+            "label": "_initialized",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:63",
+            "retypedFrom": "bool"
+          },
+          {
+            "label": "_initializing",
+            "offset": 1,
+            "slot": "0",
+            "type": "t_bool",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:68"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ContextUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "51",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC1967UpgradeUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:169"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "101",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "UUPSUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:111"
+          },
+          {
+            "label": "main",
+            "offset": 0,
+            "slot": "151",
+            "type": "t_contract(IMain)32783",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:21"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "152",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:87"
+          },
+          {
+            "label": "backingManager",
+            "offset": 0,
+            "slot": "201",
+            "type": "t_contract(IBackingManager)31088",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:31"
+          },
+          {
+            "label": "rsrTrader",
+            "offset": 0,
+            "slot": "202",
+            "type": "t_contract(IRevenueTrader)33174",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:32"
+          },
+          {
+            "label": "rTokenTrader",
+            "offset": 0,
+            "slot": "203",
+            "type": "t_contract(IRevenueTrader)33174",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:33"
+          },
+          {
+            "label": "batchTradeImplementation",
+            "offset": 0,
+            "slot": "204",
+            "type": "t_contract(ITrade)33572",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:37",
+            "renamedFrom": "tradeImplementation"
+          },
+          {
+            "label": "gnosis_DEPRECATED",
+            "offset": 0,
+            "slot": "205",
+            "type": "t_contract(IGnosis)32404",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:41",
+            "renamedFrom": "gnosis"
+          },
+          {
+            "label": "batchAuctionLength",
+            "offset": 20,
+            "slot": "205",
+            "type": "t_uint48",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:45",
+            "renamedFrom": "auctionLength"
+          },
+          {
+            "label": "batchTradeDisabled",
+            "offset": 26,
+            "slot": "205",
+            "type": "t_bool",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:51",
+            "renamedFrom": "disabled"
+          },
+          {
+            "label": "trades",
+            "offset": 0,
+            "slot": "206",
+            "type": "t_mapping(t_address,t_bool)",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:54"
+          },
+          {
+            "label": "dutchTradeImplementation",
+            "offset": 0,
+            "slot": "207",
+            "type": "t_contract(ITrade)33572",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:59"
+          },
+          {
+            "label": "dutchAuctionLength",
+            "offset": 20,
+            "slot": "207",
+            "type": "t_uint48",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:62"
+          },
+          {
+            "label": "dutchTradeDisabled",
+            "offset": 0,
+            "slot": "208",
+            "type": "t_mapping(t_contract(IERC20Metadata)15075,t_bool)",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:65"
+          },
+          {
+            "label": "rToken",
+            "offset": 0,
+            "slot": "209",
+            "type": "t_contract(IRToken)33027",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:69"
+          },
+          {
+            "label": "trustedFillerRegistry",
+            "offset": 0,
+            "slot": "210",
+            "type": "t_contract(ITrustedFillerRegistry)23780",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:73"
+          },
+          {
+            "label": "trustedFillerEnabled",
+            "offset": 20,
+            "slot": "210",
+            "type": "t_bool",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:74"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "211",
+            "type": "t_array(t_uint256)40_storage",
+            "contract": "BrokerP1",
+            "src": "contracts/p1/Broker.sol:329"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_array(t_uint256)40_storage": {
+            "label": "uint256[40]",
+            "numberOfBytes": "1280"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]",
+            "numberOfBytes": "1568"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]",
+            "numberOfBytes": "1600"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_contract(IBackingManager)31088": {
+            "label": "contract IBackingManager",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IERC20Metadata)15075": {
+            "label": "contract IERC20Metadata",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IGnosis)32404": {
+            "label": "contract IGnosis",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IMain)32783": {
+            "label": "contract IMain",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IRToken)33027": {
+            "label": "contract IRToken",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IRevenueTrader)33174": {
+            "label": "contract IRevenueTrader",
+            "numberOfBytes": "20"
+          },
+          "t_contract(ITrade)33572": {
+            "label": "contract ITrade",
+            "numberOfBytes": "20"
+          },
+          "t_contract(ITrustedFillerRegistry)23780": {
+            "label": "contract ITrustedFillerRegistry",
+            "numberOfBytes": "20"
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_contract(IERC20Metadata)15075,t_bool)": {
+            "label": "mapping(contract IERC20Metadata => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint48": {
+            "label": "uint48",
+            "numberOfBytes": "6"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        }
+      }
+    },
+    "60522a2f54498e15548a1aaf1d4b136a0c7e79395751cb3f1525325312d4255f": {
+      "address": "0xE751Ac0ec257014E8959883634597976bC76EDE9",
+      "txHash": "0x99592c0d664142801eb032f0ba37f71b1caa33be18a326d6cf18bbf731fd43fd",
+      "layout": {
+        "solcVersion": "0.8.28",
+        "storage": [
+          {
+            "label": "_initialized",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:63",
+            "retypedFrom": "bool"
+          },
+          {
+            "label": "_initializing",
+            "offset": 1,
+            "slot": "0",
+            "type": "t_bool",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:68"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ContextUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "51",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC1967UpgradeUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:169"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "101",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "UUPSUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:111"
+          },
+          {
+            "label": "main",
+            "offset": 0,
+            "slot": "151",
+            "type": "t_contract(IMain)32783",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:21"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "152",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:87"
+          },
+          {
+            "label": "destinations",
+            "offset": 0,
+            "slot": "201",
+            "type": "t_struct(AddressSet)23167_storage",
+            "contract": "DistributorP1",
+            "src": "contracts/p1/Distributor.sol:17"
+          },
+          {
+            "label": "distribution",
+            "offset": 0,
+            "slot": "203",
+            "type": "t_mapping(t_address,t_struct(RevenueShare)31898_storage)",
+            "contract": "DistributorP1",
+            "src": "contracts/p1/Distributor.sol:18"
+          },
+          {
+            "label": "rsr",
+            "offset": 0,
+            "slot": "204",
+            "type": "t_contract(IERC20)14423",
+            "contract": "DistributorP1",
+            "src": "contracts/p1/Distributor.sol:37"
+          },
+          {
+            "label": "rToken",
+            "offset": 0,
+            "slot": "205",
+            "type": "t_contract(IERC20)14423",
+            "contract": "DistributorP1",
+            "src": "contracts/p1/Distributor.sol:38"
+          },
+          {
+            "label": "furnace",
+            "offset": 0,
+            "slot": "206",
+            "type": "t_contract(IFurnace)32304",
+            "contract": "DistributorP1",
+            "src": "contracts/p1/Distributor.sol:39"
+          },
+          {
+            "label": "stRSR",
+            "offset": 0,
+            "slot": "207",
+            "type": "t_contract(IStRSR)33425",
+            "contract": "DistributorP1",
+            "src": "contracts/p1/Distributor.sol:40"
+          },
+          {
+            "label": "rTokenTrader",
+            "offset": 0,
+            "slot": "208",
+            "type": "t_address",
+            "contract": "DistributorP1",
+            "src": "contracts/p1/Distributor.sol:41"
+          },
+          {
+            "label": "rsrTrader",
+            "offset": 0,
+            "slot": "209",
+            "type": "t_address",
+            "contract": "DistributorP1",
+            "src": "contracts/p1/Distributor.sol:42"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "210",
+            "type": "t_array(t_uint256)44_storage",
+            "contract": "DistributorP1",
+            "src": "contracts/p1/Distributor.sol:290"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_array(t_bytes32)dyn_storage": {
+            "label": "bytes32[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_uint256)44_storage": {
+            "label": "uint256[44]",
+            "numberOfBytes": "1408"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]",
+            "numberOfBytes": "1568"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]",
+            "numberOfBytes": "1600"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(IERC20)14423": {
+            "label": "contract IERC20",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IFurnace)32304": {
+            "label": "contract IFurnace",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IMain)32783": {
+            "label": "contract IMain",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IStRSR)33425": {
+            "label": "contract IStRSR",
+            "numberOfBytes": "20"
+          },
+          "t_mapping(t_address,t_struct(RevenueShare)31898_storage)": {
+            "label": "mapping(address => struct RevenueShare)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_bytes32,t_uint256)": {
+            "label": "mapping(bytes32 => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_struct(AddressSet)23167_storage": {
+            "label": "struct EnumerableSet.AddressSet",
+            "members": [
+              {
+                "label": "_inner",
+                "type": "t_struct(Set)22852_storage",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_struct(RevenueShare)31898_storage": {
+            "label": "struct RevenueShare",
+            "members": [
+              {
+                "label": "rTokenDist",
+                "type": "t_uint16",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "rsrDist",
+                "type": "t_uint16",
+                "offset": 2,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(Set)22852_storage": {
+            "label": "struct EnumerableSet.Set",
+            "members": [
+              {
+                "label": "_values",
+                "type": "t_array(t_bytes32)dyn_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_indexes",
+                "type": "t_mapping(t_bytes32,t_uint256)",
+                "offset": 0,
+                "slot": "1"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_uint16": {
+            "label": "uint16",
+            "numberOfBytes": "2"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        }
+      }
+    },
+    "82a297f275f6a13b2ed43d1b5ab65cab660ce1ef07facfcbbda98ca70a1febd9": {
+      "address": "0xc4e3697a0D74122a926461D1Dbc2425a4f2c0AE5",
+      "txHash": "0xd3bd7a390082c7d0f6ba962f33c6aabad2c31d82bc350f92bd559c66e9299cbe",
+      "layout": {
+        "solcVersion": "0.8.28",
+        "storage": [
+          {
+            "label": "_initialized",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:63",
+            "retypedFrom": "bool"
+          },
+          {
+            "label": "_initializing",
+            "offset": 1,
+            "slot": "0",
+            "type": "t_bool",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:68"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ContextUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "51",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC1967UpgradeUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:169"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "101",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "UUPSUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:111"
+          },
+          {
+            "label": "main",
+            "offset": 0,
+            "slot": "151",
+            "type": "t_contract(IMain)32783",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:21"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "152",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:87"
+          },
+          {
+            "label": "rToken",
+            "offset": 0,
+            "slot": "201",
+            "type": "t_contract(IRToken)33027",
+            "contract": "FurnaceP1",
+            "src": "contracts/p1/Furnace.sol:17"
+          },
+          {
+            "label": "ratio",
+            "offset": 0,
+            "slot": "202",
+            "type": "t_uint192",
+            "contract": "FurnaceP1",
+            "src": "contracts/p1/Furnace.sol:20"
+          },
+          {
+            "label": "lastPayout",
+            "offset": 24,
+            "slot": "202",
+            "type": "t_uint48",
+            "contract": "FurnaceP1",
+            "src": "contracts/p1/Furnace.sol:23"
+          },
+          {
+            "label": "lastPayoutBal",
+            "offset": 0,
+            "slot": "203",
+            "type": "t_uint256",
+            "contract": "FurnaceP1",
+            "src": "contracts/p1/Furnace.sol:24"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "204",
+            "type": "t_array(t_uint256)47_storage",
+            "contract": "FurnaceP1",
+            "src": "contracts/p1/Furnace.sol:97"
+          }
+        ],
+        "types": {
+          "t_array(t_uint256)47_storage": {
+            "label": "uint256[47]",
+            "numberOfBytes": "1504"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]",
+            "numberOfBytes": "1568"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]",
+            "numberOfBytes": "1600"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_contract(IMain)32783": {
+            "label": "contract IMain",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IRToken)33027": {
+            "label": "contract IRToken",
+            "numberOfBytes": "20"
+          },
+          "t_uint192": {
+            "label": "uint192",
+            "numberOfBytes": "24"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint48": {
+            "label": "uint48",
+            "numberOfBytes": "6"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        }
+      }
+    },
+    "7e556b7d7c117f6c7e8ff61314d4dec23192aff437e544cf54bfb989f34e4004": {
+      "address": "0x32C987aE34BCD8BE07c80a72c1A8AB57C1Ac162f",
+      "txHash": "0xa0828e1ddb16ffb64e3f8cfd057d443d4ab78569882d77adfdc60d0ea8eac442",
+      "layout": {
+        "solcVersion": "0.8.28",
+        "storage": [
+          {
+            "label": "_initialized",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:63",
+            "retypedFrom": "bool"
+          },
+          {
+            "label": "_initializing",
+            "offset": 1,
+            "slot": "0",
+            "type": "t_bool",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:68"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ContextUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "51",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC1967UpgradeUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:169"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "101",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "UUPSUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:111"
+          },
+          {
+            "label": "main",
+            "offset": 0,
+            "slot": "151",
+            "type": "t_contract(IMain)32783",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:21"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "152",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:87"
+          },
+          {
+            "label": "_status",
+            "offset": 0,
+            "slot": "201",
+            "type": "t_uint256",
+            "contract": "ReentrancyGuardUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol:38"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "202",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ReentrancyGuardUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol:88"
+          },
+          {
+            "label": "broker",
+            "offset": 0,
+            "slot": "251",
+            "type": "t_contract(IBroker)31559",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:29"
+          },
+          {
+            "label": "trades",
+            "offset": 0,
+            "slot": "252",
+            "type": "t_mapping(t_contract(IERC20)14423,t_contract(ITrade)33572)",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:32"
+          },
+          {
+            "label": "tradesOpen",
+            "offset": 0,
+            "slot": "253",
+            "type": "t_uint48",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:33"
+          },
+          {
+            "label": "maxTradeSlippage",
+            "offset": 6,
+            "slot": "253",
+            "type": "t_uint192",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:36"
+          },
+          {
+            "label": "minTradeVolume",
+            "offset": 0,
+            "slot": "254",
+            "type": "t_uint192",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:37"
+          },
+          {
+            "label": "tradesNonce",
+            "offset": 0,
+            "slot": "255",
+            "type": "t_uint256",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "256",
+            "type": "t_array(t_uint256)45_storage",
+            "contract": "TradingP1",
+            "src": "contracts/p1/mixins/Trading.sol:186"
+          },
+          {
+            "label": "tokenToBuy",
+            "offset": 0,
+            "slot": "301",
+            "type": "t_contract(IERC20)14423",
+            "contract": "RevenueTraderP1",
+            "src": "contracts/p1/RevenueTrader.sol:19"
+          },
+          {
+            "label": "assetRegistry",
+            "offset": 0,
+            "slot": "302",
+            "type": "t_contract(IAssetRegistry)30980",
+            "contract": "RevenueTraderP1",
+            "src": "contracts/p1/RevenueTrader.sol:20"
+          },
+          {
+            "label": "distributor",
+            "offset": 0,
+            "slot": "303",
+            "type": "t_contract(IDistributor)31972",
+            "contract": "RevenueTraderP1",
+            "src": "contracts/p1/RevenueTrader.sol:21"
+          },
+          {
+            "label": "backingManager",
+            "offset": 0,
+            "slot": "304",
+            "type": "t_contract(IBackingManager)31088",
+            "contract": "RevenueTraderP1",
+            "src": "contracts/p1/RevenueTrader.sol:22"
+          },
+          {
+            "label": "furnace",
+            "offset": 0,
+            "slot": "305",
+            "type": "t_contract(IFurnace)32304",
+            "contract": "RevenueTraderP1",
+            "src": "contracts/p1/RevenueTrader.sol:23"
+          },
+          {
+            "label": "rToken",
+            "offset": 0,
+            "slot": "306",
+            "type": "t_contract(IRToken)33027",
+            "contract": "RevenueTraderP1",
+            "src": "contracts/p1/RevenueTrader.sol:24"
+          },
+          {
+            "label": "rsr",
+            "offset": 0,
+            "slot": "307",
+            "type": "t_contract(IERC20)14423",
+            "contract": "RevenueTraderP1",
+            "src": "contracts/p1/RevenueTrader.sol:25"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "308",
+            "type": "t_array(t_uint256)43_storage",
+            "contract": "RevenueTraderP1",
+            "src": "contracts/p1/RevenueTrader.sol:207"
+          }
+        ],
+        "types": {
+          "t_array(t_uint256)43_storage": {
+            "label": "uint256[43]",
+            "numberOfBytes": "1376"
+          },
+          "t_array(t_uint256)45_storage": {
+            "label": "uint256[45]",
+            "numberOfBytes": "1440"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]",
+            "numberOfBytes": "1568"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]",
+            "numberOfBytes": "1600"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_contract(IAssetRegistry)30980": {
+            "label": "contract IAssetRegistry",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBackingManager)31088": {
+            "label": "contract IBackingManager",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBroker)31559": {
+            "label": "contract IBroker",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IDistributor)31972": {
+            "label": "contract IDistributor",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IERC20)14423": {
+            "label": "contract IERC20",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IFurnace)32304": {
+            "label": "contract IFurnace",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IMain)32783": {
+            "label": "contract IMain",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IRToken)33027": {
+            "label": "contract IRToken",
+            "numberOfBytes": "20"
+          },
+          "t_contract(ITrade)33572": {
+            "label": "contract ITrade",
+            "numberOfBytes": "20"
+          },
+          "t_mapping(t_contract(IERC20)14423,t_contract(ITrade)33572)": {
+            "label": "mapping(contract IERC20 => contract ITrade)",
+            "numberOfBytes": "32"
+          },
+          "t_uint192": {
+            "label": "uint192",
+            "numberOfBytes": "24"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint48": {
+            "label": "uint48",
+            "numberOfBytes": "6"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        }
+      }
+    },
+    "69585dd6ae0d6e43696706484b44fce8b36e91493e11e71adcdb04751ca3e093": {
+      "address": "0xad92a4F0c514eD20e980761fAB10f8C5fBcD9bed",
+      "txHash": "0x4687b253f3199d099dea01c1f9005a576495de75ef8127ed8f4b72e7e338c65e",
+      "layout": {
+        "solcVersion": "0.8.28",
+        "storage": [
+          {
+            "label": "_initialized",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:63",
+            "retypedFrom": "bool"
+          },
+          {
+            "label": "_initializing",
+            "offset": 1,
+            "slot": "0",
+            "type": "t_bool",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:68"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ContextUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "51",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC1967UpgradeUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:169"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "101",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "UUPSUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:111"
+          },
+          {
+            "label": "main",
+            "offset": 0,
+            "slot": "151",
+            "type": "t_contract(IMain)9079",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:21"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "152",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:87"
+          },
+          {
+            "label": "_balances",
+            "offset": 0,
+            "slot": "201",
+            "type": "t_mapping(t_address,t_uint256)",
+            "contract": "ERC20Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol:40"
+          },
+          {
+            "label": "_allowances",
+            "offset": 0,
+            "slot": "202",
+            "type": "t_mapping(t_address,t_mapping(t_address,t_uint256))",
+            "contract": "ERC20Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol:42"
+          },
+          {
+            "label": "_totalSupply",
+            "offset": 0,
+            "slot": "203",
+            "type": "t_uint256",
+            "contract": "ERC20Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol:44"
+          },
+          {
+            "label": "_name",
+            "offset": 0,
+            "slot": "204",
+            "type": "t_string_storage",
+            "contract": "ERC20Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol:46"
+          },
+          {
+            "label": "_symbol",
+            "offset": 0,
+            "slot": "205",
+            "type": "t_string_storage",
+            "contract": "ERC20Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol:47"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "206",
+            "type": "t_array(t_uint256)45_storage",
+            "contract": "ERC20Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol:376"
+          },
+          {
+            "label": "_hashedName",
+            "offset": 0,
+            "slot": "251",
+            "type": "t_bytes32",
+            "contract": "EIP712Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol:40",
+            "renamedFrom": "_HASHED_NAME"
+          },
+          {
+            "label": "_hashedVersion",
+            "offset": 0,
+            "slot": "252",
+            "type": "t_bytes32",
+            "contract": "EIP712Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol:42",
+            "renamedFrom": "_HASHED_VERSION"
+          },
+          {
+            "label": "_name",
+            "offset": 0,
+            "slot": "253",
+            "type": "t_string_storage",
+            "contract": "EIP712Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol:44"
+          },
+          {
+            "label": "_version",
+            "offset": 0,
+            "slot": "254",
+            "type": "t_string_storage",
+            "contract": "EIP712Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol:45"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "255",
+            "type": "t_array(t_uint256)48_storage",
+            "contract": "EIP712Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol:204"
+          },
+          {
+            "label": "_nonces",
+            "offset": 0,
+            "slot": "303",
+            "type": "t_mapping(t_address,t_struct(Counter)2347_storage)",
+            "contract": "ERC20PermitUpgradeable",
+            "src": "contracts/vendor/ERC20PermitUpgradeable.sol:37"
+          },
+          {
+            "label": "_PERMIT_TYPEHASH_DEPRECATED_SLOT",
+            "offset": 0,
+            "slot": "304",
+            "type": "t_bytes32",
+            "contract": "ERC20PermitUpgradeable",
+            "src": "contracts/vendor/ERC20PermitUpgradeable.sol:51",
+            "renamedFrom": "_PERMIT_TYPEHASH"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "305",
+            "type": "t_array(t_uint256)48_storage",
+            "contract": "ERC20PermitUpgradeable",
+            "src": "contracts/vendor/ERC20PermitUpgradeable.sol:129"
+          },
+          {
+            "label": "mandate",
+            "offset": 0,
+            "slot": "353",
+            "type": "t_string_storage",
+            "contract": "RTokenP1",
+            "src": "contracts/p1/RToken.sol:45"
+          },
+          {
+            "label": "assetRegistry",
+            "offset": 0,
+            "slot": "354",
+            "type": "t_contract(IAssetRegistry)7596",
+            "contract": "RTokenP1",
+            "src": "contracts/p1/RToken.sol:48"
+          },
+          {
+            "label": "basketHandler",
+            "offset": 0,
+            "slot": "355",
+            "type": "t_contract(IBasketHandler)7988",
+            "contract": "RTokenP1",
+            "src": "contracts/p1/RToken.sol:49"
+          },
+          {
+            "label": "backingManager",
+            "offset": 0,
+            "slot": "356",
+            "type": "t_contract(IBackingManager)7704",
+            "contract": "RTokenP1",
+            "src": "contracts/p1/RToken.sol:50"
+          },
+          {
+            "label": "furnace",
+            "offset": 0,
+            "slot": "357",
+            "type": "t_contract(IFurnace)8600",
+            "contract": "RTokenP1",
+            "src": "contracts/p1/RToken.sol:51"
+          },
+          {
+            "label": "basketsNeeded",
+            "offset": 0,
+            "slot": "358",
+            "type": "t_uint192",
+            "contract": "RTokenP1",
+            "src": "contracts/p1/RToken.sol:56"
+          },
+          {
+            "label": "issuanceThrottle",
+            "offset": 0,
+            "slot": "359",
+            "type": "t_struct(Throttle)12151_storage",
+            "contract": "RTokenP1",
+            "src": "contracts/p1/RToken.sol:59"
+          },
+          {
+            "label": "redemptionThrottle",
+            "offset": 0,
+            "slot": "363",
+            "type": "t_struct(Throttle)12151_storage",
+            "contract": "RTokenP1",
+            "src": "contracts/p1/RToken.sol:60"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "367",
+            "type": "t_array(t_uint256)42_storage",
+            "contract": "RTokenP1",
+            "src": "contracts/p1/RToken.sol:646"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_array(t_uint256)42_storage": {
+            "label": "uint256[42]",
+            "numberOfBytes": "1344"
+          },
+          "t_array(t_uint256)45_storage": {
+            "label": "uint256[45]",
+            "numberOfBytes": "1440"
+          },
+          "t_array(t_uint256)48_storage": {
+            "label": "uint256[48]",
+            "numberOfBytes": "1536"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]",
+            "numberOfBytes": "1568"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]",
+            "numberOfBytes": "1600"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(IAssetRegistry)7596": {
+            "label": "contract IAssetRegistry",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBackingManager)7704": {
+            "label": "contract IBackingManager",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBasketHandler)7988": {
+            "label": "contract IBasketHandler",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IFurnace)8600": {
+            "label": "contract IFurnace",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IMain)9079": {
+            "label": "contract IMain",
+            "numberOfBytes": "20"
+          },
+          "t_mapping(t_address,t_mapping(t_address,t_uint256))": {
+            "label": "mapping(address => mapping(address => uint256))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(Counter)2347_storage)": {
+            "label": "mapping(address => struct CountersUpgradeable.Counter)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_uint256)": {
+            "label": "mapping(address => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_string_storage": {
+            "label": "string",
+            "numberOfBytes": "32"
+          },
+          "t_struct(Counter)2347_storage": {
+            "label": "struct CountersUpgradeable.Counter",
+            "members": [
+              {
+                "label": "_value",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(Params)12143_storage": {
+            "label": "struct ThrottleLib.Params",
+            "members": [
+              {
+                "label": "amtRate",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "pctRate",
+                "type": "t_uint192",
+                "offset": 0,
+                "slot": "1"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_struct(Throttle)12151_storage": {
+            "label": "struct ThrottleLib.Throttle",
+            "members": [
+              {
+                "label": "params",
+                "type": "t_struct(Params)12143_storage",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "lastTimestamp",
+                "type": "t_uint48",
+                "offset": 0,
+                "slot": "2"
+              },
+              {
+                "label": "lastAvailable",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "3"
+              }
+            ],
+            "numberOfBytes": "128"
+          },
+          "t_uint192": {
+            "label": "uint192",
+            "numberOfBytes": "24"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint48": {
+            "label": "uint48",
+            "numberOfBytes": "6"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        }
+      }
+    },
+    "366f58409ef51e1b54365ec39ca704c08cbd8e741dde01f829f73cc0fde5b318": {
+      "address": "0xC434d08dB52d669cA1a93fEAe592f03E1F7d1D38",
+      "txHash": "0x487c61f62bcae2ac57a55f0b2948aa7bb6d486e1bba539430d70567ab7f8a270",
+      "layout": {
+        "solcVersion": "0.8.28",
+        "storage": [
+          {
+            "label": "_initialized",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:63",
+            "retypedFrom": "bool"
+          },
+          {
+            "label": "_initializing",
+            "offset": 1,
+            "slot": "0",
+            "type": "t_bool",
+            "contract": "Initializable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:68"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ContextUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol:40"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "51",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "ERC1967UpgradeUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/ERC1967/ERC1967UpgradeUpgradeable.sol:169"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "101",
+            "type": "t_array(t_uint256)50_storage",
+            "contract": "UUPSUpgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol:111"
+          },
+          {
+            "label": "main",
+            "offset": 0,
+            "slot": "151",
+            "type": "t_contract(IMain)32783",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:21"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "152",
+            "type": "t_array(t_uint256)49_storage",
+            "contract": "ComponentP1",
+            "src": "contracts/p1/mixins/Component.sol:87"
+          },
+          {
+            "label": "_hashedName",
+            "offset": 0,
+            "slot": "201",
+            "type": "t_bytes32",
+            "contract": "EIP712Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol:40",
+            "renamedFrom": "_HASHED_NAME"
+          },
+          {
+            "label": "_hashedVersion",
+            "offset": 0,
+            "slot": "202",
+            "type": "t_bytes32",
+            "contract": "EIP712Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol:42",
+            "renamedFrom": "_HASHED_VERSION"
+          },
+          {
+            "label": "_name",
+            "offset": 0,
+            "slot": "203",
+            "type": "t_string_storage",
+            "contract": "EIP712Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol:44"
+          },
+          {
+            "label": "_version",
+            "offset": 0,
+            "slot": "204",
+            "type": "t_string_storage",
+            "contract": "EIP712Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol:45"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "205",
+            "type": "t_array(t_uint256)48_storage",
+            "contract": "EIP712Upgradeable",
+            "src": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol:204"
+          },
+          {
+            "label": "name",
+            "offset": 0,
+            "slot": "253",
+            "type": "t_string_storage",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:45"
+          },
+          {
+            "label": "symbol",
+            "offset": 0,
+            "slot": "254",
+            "type": "t_string_storage",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:46"
+          },
+          {
+            "label": "assetRegistry",
+            "offset": 0,
+            "slot": "255",
+            "type": "t_contract(IAssetRegistry)30980",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:51"
+          },
+          {
+            "label": "backingManager",
+            "offset": 0,
+            "slot": "256",
+            "type": "t_contract(IBackingManager)31088",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:52"
+          },
+          {
+            "label": "basketHandler",
+            "offset": 0,
+            "slot": "257",
+            "type": "t_contract(IBasketHandler)31372",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:53"
+          },
+          {
+            "label": "rsr",
+            "offset": 0,
+            "slot": "258",
+            "type": "t_contract(IERC20)14423",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:54"
+          },
+          {
+            "label": "era",
+            "offset": 0,
+            "slot": "259",
+            "type": "t_uint256",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:59"
+          },
+          {
+            "label": "stakes",
+            "offset": 0,
+            "slot": "260",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_uint256))",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:63"
+          },
+          {
+            "label": "totalStakes",
+            "offset": 0,
+            "slot": "261",
+            "type": "t_uint256",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:64"
+          },
+          {
+            "label": "stakeRSR",
+            "offset": 0,
+            "slot": "262",
+            "type": "t_uint256",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:65"
+          },
+          {
+            "label": "stakeRate",
+            "offset": 0,
+            "slot": "263",
+            "type": "t_uint192",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:66"
+          },
+          {
+            "label": "_allowances",
+            "offset": 0,
+            "slot": "264",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_mapping(t_address,t_uint256)))",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:71"
+          },
+          {
+            "label": "draftEra",
+            "offset": 0,
+            "slot": "265",
+            "type": "t_uint256",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:76"
+          },
+          {
+            "label": "draftQueues",
+            "offset": 0,
+            "slot": "266",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_array(t_struct(CumulativeDraft)61532_storage)dyn_storage))",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:84"
+          },
+          {
+            "label": "firstRemainingDraft",
+            "offset": 0,
+            "slot": "267",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_uint256))",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:85"
+          },
+          {
+            "label": "totalDrafts",
+            "offset": 0,
+            "slot": "268",
+            "type": "t_uint256",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:86"
+          },
+          {
+            "label": "draftRSR",
+            "offset": 0,
+            "slot": "269",
+            "type": "t_uint256",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:87"
+          },
+          {
+            "label": "draftRate",
+            "offset": 0,
+            "slot": "270",
+            "type": "t_uint192",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:88"
+          },
+          {
+            "label": "_nonces",
+            "offset": 0,
+            "slot": "271",
+            "type": "t_mapping(t_address,t_struct(Counter)6793_storage)",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:126"
+          },
+          {
+            "label": "_delegationNonces",
+            "offset": 0,
+            "slot": "272",
+            "type": "t_mapping(t_address,t_struct(Counter)6793_storage)",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:128"
+          },
+          {
+            "label": "unstakingDelay",
+            "offset": 0,
+            "slot": "273",
+            "type": "t_uint48",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:138"
+          },
+          {
+            "label": "rewardRatio",
+            "offset": 6,
+            "slot": "273",
+            "type": "t_uint192",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:139"
+          },
+          {
+            "label": "payoutLastPaid",
+            "offset": 0,
+            "slot": "274",
+            "type": "t_uint48",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:150"
+          },
+          {
+            "label": "rsrRewardsAtLastPayout",
+            "offset": 0,
+            "slot": "275",
+            "type": "t_uint256",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:153"
+          },
+          {
+            "label": "leaked",
+            "offset": 0,
+            "slot": "276",
+            "type": "t_uint192",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:159"
+          },
+          {
+            "label": "lastWithdrawRefresh",
+            "offset": 24,
+            "slot": "276",
+            "type": "t_uint48",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:160"
+          },
+          {
+            "label": "withdrawalLeak",
+            "offset": 0,
+            "slot": "277",
+            "type": "t_uint192",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:161"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "278",
+            "type": "t_array(t_uint256)28_storage",
+            "contract": "StRSRP1",
+            "src": "contracts/p1/StRSR.sol:1052"
+          },
+          {
+            "label": "_delegates",
+            "offset": 0,
+            "slot": "306",
+            "type": "t_mapping(t_address,t_address)",
+            "contract": "StRSRP1Votes",
+            "src": "contracts/p1/StRSRVotes.sol:34"
+          },
+          {
+            "label": "_eras",
+            "offset": 0,
+            "slot": "307",
+            "type": "t_array(t_struct(Checkpoint)63805_storage)dyn_storage",
+            "contract": "StRSRP1Votes",
+            "src": "contracts/p1/StRSRVotes.sol:37"
+          },
+          {
+            "label": "_checkpoints",
+            "offset": 0,
+            "slot": "308",
+            "type": "t_mapping(t_uint256,t_mapping(t_address,t_array(t_struct(Checkpoint)63805_storage)dyn_storage))",
+            "contract": "StRSRP1Votes",
+            "src": "contracts/p1/StRSRVotes.sol:41"
+          },
+          {
+            "label": "_totalSupplyCheckpoints",
+            "offset": 0,
+            "slot": "309",
+            "type": "t_mapping(t_uint256,t_array(t_struct(Checkpoint)63805_storage)dyn_storage)",
+            "contract": "StRSRP1Votes",
+            "src": "contracts/p1/StRSRVotes.sol:43"
+          },
+          {
+            "label": "__gap",
+            "offset": 0,
+            "slot": "310",
+            "type": "t_array(t_uint256)46_storage",
+            "contract": "StRSRP1Votes",
+            "src": "contracts/p1/StRSRVotes.sol:309"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_array(t_struct(Checkpoint)63805_storage)dyn_storage": {
+            "label": "struct StRSRP1Votes.Checkpoint[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_struct(CumulativeDraft)61532_storage)dyn_storage": {
+            "label": "struct StRSRP1.CumulativeDraft[]",
+            "numberOfBytes": "32"
+          },
+          "t_array(t_uint256)28_storage": {
+            "label": "uint256[28]",
+            "numberOfBytes": "896"
+          },
+          "t_array(t_uint256)46_storage": {
+            "label": "uint256[46]",
+            "numberOfBytes": "1472"
+          },
+          "t_array(t_uint256)48_storage": {
+            "label": "uint256[48]",
+            "numberOfBytes": "1536"
+          },
+          "t_array(t_uint256)49_storage": {
+            "label": "uint256[49]",
+            "numberOfBytes": "1568"
+          },
+          "t_array(t_uint256)50_storage": {
+            "label": "uint256[50]",
+            "numberOfBytes": "1600"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_bytes32": {
+            "label": "bytes32",
+            "numberOfBytes": "32"
+          },
+          "t_contract(IAssetRegistry)30980": {
+            "label": "contract IAssetRegistry",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBackingManager)31088": {
+            "label": "contract IBackingManager",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IBasketHandler)31372": {
+            "label": "contract IBasketHandler",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IERC20)14423": {
+            "label": "contract IERC20",
+            "numberOfBytes": "20"
+          },
+          "t_contract(IMain)32783": {
+            "label": "contract IMain",
+            "numberOfBytes": "20"
+          },
+          "t_mapping(t_address,t_address)": {
+            "label": "mapping(address => address)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_array(t_struct(Checkpoint)63805_storage)dyn_storage)": {
+            "label": "mapping(address => struct StRSRP1Votes.Checkpoint[])",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_array(t_struct(CumulativeDraft)61532_storage)dyn_storage)": {
+            "label": "mapping(address => struct StRSRP1.CumulativeDraft[])",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_mapping(t_address,t_uint256))": {
+            "label": "mapping(address => mapping(address => uint256))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_struct(Counter)6793_storage)": {
+            "label": "mapping(address => struct CountersUpgradeable.Counter)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_uint256)": {
+            "label": "mapping(address => uint256)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_array(t_struct(Checkpoint)63805_storage)dyn_storage)": {
+            "label": "mapping(uint256 => struct StRSRP1Votes.Checkpoint[])",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_address,t_array(t_struct(Checkpoint)63805_storage)dyn_storage))": {
+            "label": "mapping(uint256 => mapping(address => struct StRSRP1Votes.Checkpoint[]))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_address,t_array(t_struct(CumulativeDraft)61532_storage)dyn_storage))": {
+            "label": "mapping(uint256 => mapping(address => struct StRSRP1.CumulativeDraft[]))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_address,t_mapping(t_address,t_uint256)))": {
+            "label": "mapping(uint256 => mapping(address => mapping(address => uint256)))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint256,t_mapping(t_address,t_uint256))": {
+            "label": "mapping(uint256 => mapping(address => uint256))",
+            "numberOfBytes": "32"
+          },
+          "t_string_storage": {
+            "label": "string",
+            "numberOfBytes": "32"
+          },
+          "t_struct(Checkpoint)63805_storage": {
+            "label": "struct StRSRP1Votes.Checkpoint",
+            "members": [
+              {
+                "label": "fromTimepoint",
+                "type": "t_uint48",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "val",
+                "type": "t_uint224",
+                "offset": 0,
+                "slot": "1"
+              }
+            ],
+            "numberOfBytes": "64"
+          },
+          "t_struct(Counter)6793_storage": {
+            "label": "struct CountersUpgradeable.Counter",
+            "members": [
+              {
+                "label": "_value",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(CumulativeDraft)61532_storage": {
+            "label": "struct StRSRP1.CumulativeDraft",
+            "members": [
+              {
+                "label": "drafts",
+                "type": "t_uint176",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "availableAt",
+                "type": "t_uint64",
+                "offset": 22,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_uint176": {
+            "label": "uint176",
+            "numberOfBytes": "22"
+          },
+          "t_uint192": {
+            "label": "uint192",
+            "numberOfBytes": "24"
+          },
+          "t_uint224": {
+            "label": "uint224",
+            "numberOfBytes": "28"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint48": {
+            "label": "uint48",
+            "numberOfBytes": "6"
+          },
+          "t_uint64": {
+            "label": "uint64",
+            "numberOfBytes": "8"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        }
+      }
     }
   }
 }
