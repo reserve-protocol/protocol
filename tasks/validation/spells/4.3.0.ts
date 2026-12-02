@@ -12,6 +12,11 @@ import { proposal_4_3_0 } from '../proposals/4_3_0'
 import { Upgrade4_3_0 } from '#/typechain'
 import { Proposal } from '#/utils/subgraph'
 import { SignerWithAddress } from '@nomiclabs/hardhat-ethers/signers'
+import {
+  getDeploymentFile,
+  getDeploymentFilename,
+  IDeployments,
+} from '../../../scripts/deployment/common'
 
 const VERSION_4_3_0_HASH = '0xdef94dbdd8411ae515cefcb56b153df454453010a1f4c881b3daa7ed18db793a'
 const DEFAULT_ADMIN_ROLE = '0x0000000000000000000000000000000000000000000000000000000000000000'
@@ -27,8 +32,8 @@ const PINNED_RTOKEN_ASSETS: { [rToken: string]: string[] } = {
   '0xE72B141DF173b999AE7c1aDcbF60Cc9833Ce56a8': ['0x3f11C47E7ed54b24D7EFC222FD406d8E1F49Fb69'],
 }
 
-// TODO remove after 4.3.0 is deployed, registered, and its assets are whitelisted
-// Deploys + registers 4.3.0, whitelists the RToken's current assets for 4.3.0, and
+// TODO remove after 4.3.0 is registered and its assets are whitelisted
+// Registers the deployed 4.3.0 Deployer, whitelists the RToken's current assets for 4.3.0, and
 // settles any open trades, which would otherwise block the spell
 const setup_4_3_0 = async (hre: HardhatRuntimeEnvironment, deployment: RTokenDeployment) => {
   const rToken = await hre.ethers.getContractAt('RTokenP1', deployment.rToken)
@@ -47,54 +52,14 @@ const setup_4_3_0 = async (hre: HardhatRuntimeEnvironment, deployment: RTokenDep
   )
   const registryOwner = await roleRegistry.getRoleMember(DEFAULT_ADMIN_ROLE, 0)
 
-  // Deploy + register 4.3.0
+  // Register the deployed 4.3.0 Deployer
   if ((await versionRegistry.deployments(VERSION_4_3_0_HASH)) == hre.ethers.constants.AddressZero) {
-    const priorDeployer = await hre.ethers.getContractAt(
-      'DeployerP1',
-      await versionRegistry.deployments(
-        hre.ethers.utils.keccak256(hre.ethers.utils.toUtf8Bytes(await rToken.version()))
-      )
+    const network = useEnv('FORK_NETWORK').toLowerCase()
+    const deployments = <IDeployments>(
+      getDeploymentFile(getDeploymentFilename(network === 'base' ? 8453 : 1, `${network}-4.3.0`))
     )
-    const broker = await hre.ethers.getContractAt('BrokerP1', await main.broker())
-    const priorGnosisTrade = await hre.ethers.getContractAt(
-      'GnosisTrade',
-      await broker.batchTradeImplementation()
-    )
-
-    const tradingLib = await (
-      await hre.ethers.getContractFactory('RecollateralizationLibP1')
-    ).deploy()
-    const basketLib = await (await hre.ethers.getContractFactory('BasketLibP1')).deploy()
-    const deployImpl = async (name: string, libraries = {}, args: unknown[] = []) =>
-      (await (await hre.ethers.getContractFactory(name, { libraries })).deploy(...args)).address
-
-    const revenueTrader = await deployImpl('RevenueTraderP1')
-    const implementations = {
-      main: await deployImpl('MainP1'),
-      components: {
-        assetRegistry: await deployImpl('AssetRegistryP1'),
-        basketHandler: await deployImpl('BasketHandlerP1', { BasketLibP1: basketLib.address }),
-        distributor: await deployImpl('DistributorP1'),
-        broker: await deployImpl('BrokerP1'),
-        backingManager: await deployImpl('BackingManagerP1', {
-          RecollateralizationLibP1: tradingLib.address,
-        }),
-        furnace: await deployImpl('FurnaceP1'),
-        rToken: await deployImpl('RTokenP1'),
-        rsrTrader: revenueTrader,
-        rTokenTrader: revenueTrader,
-        stRSR: await deployImpl('StRSRP1Votes'),
-      },
-      trading: {
-        gnosisTrade: await deployImpl('GnosisTrade', {}, [await priorGnosisTrade.gnosis()]),
-        dutchTrade: await deployImpl('DutchTrade'),
-      },
-    }
-
-    const deployer = await (
-      await hre.ethers.getContractFactory('DeployerP1')
-    ).deploy(await priorDeployer.rsr(), await priorDeployer.rsrAsset(), implementations)
-    await deployer.deployed()
+    const deployer = await hre.ethers.getContractAt('DeployerP1', deployments.deployer)
+    if ((await deployer.version()) != '4.3.0') throw new Error('deployer is not 4.3.0')
 
     await whileImpersonating(hre, registryOwner, async (signer) => {
       await versionRegistry.connect(signer).registerVersion(deployer.address)
@@ -191,7 +156,7 @@ const checkSpellGuards = async (
         ])
         .then(
           () => 'no revert',
-          (e) => e.data
+          (e) => e.data ?? e.message
         )
       if (actual != expected) throw new Error(`expected Err(${index}), got ${actual}`)
     })
