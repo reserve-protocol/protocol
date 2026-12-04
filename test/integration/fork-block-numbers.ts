@@ -11,7 +11,7 @@ const forkBlockNumber = {
   'mainnet-3.4.0': 20328530, // Ethereum
 
   // TODO add all the block numbers we fork from to benefit from caching
-  default: 26545310, // Ethereum
+  default: 26545330, // Ethereum
 }
 
 export default forkBlockNumber
