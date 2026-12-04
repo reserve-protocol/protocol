@@ -90,7 +90,8 @@ async function main() {
       'phase2-assets/collaterals/deploy_re7weth.ts',
       'phase2-assets/collaterals/deploy_morpho_v2_vaults.ts',
       'phase2-assets/collaterals/deploy_ethx_collateral.ts',
-      'phase2-assets/collaterals/deploy_apxeth.ts',
+      // apxETH: its apxETH/ETH feed stopped updating in July 2026, so it cannot deploy as SOUND
+      // 'phase2-assets/collaterals/deploy_apxeth.ts',
       'phase2-assets/collaterals/deploy_USDe.ts',
       'phase2-assets/assets/deploy_crv.ts',
       'phase2-assets/assets/deploy_cvx.ts',

@@ -1,0 +1,40 @@
+{
+  "prerequisites": {
+    "RSR": "0xaB36452DbAC151bE02b16Ca17d8919826072f64a",
+    "RSR_FEED": "0xAa98aE504658766Dfe11F31c5D95a0bdcABDe0b1"
+  },
+  "tradingLib": "0x20C801869e578E71F2298649870765Aa81f7DC69",
+  "facade": "0xE41416d8dC94ac1F6d12282d6D46B714F39a87d9",
+  "facets": {
+    "actFacet": "0x72Be467048a4D9CbcC599251243f3eD9F46a42f5",
+    "readFacet": "0x5Af543D6F95a98200Dd770f39A902Fe793BAeB27",
+    "maxIssuableFacet": "0x63FDcB1E8Ee5C4B64A5c4ce0FB97597917920cb6",
+    "backingBufferFacet": "0x38c7e9427960E427f6c84b3A096021f47a9Afb82",
+    "revenueFacet": "0x4c2FCA94163355a5B81F4D924Bce8cCbACc15406",
+    "tradeHelperFacet": "0xC1E16AD7844Da1AEFFa6c3932AD02b823DE12d3F"
+  },
+  "facadeWriteLib": "0xEc375F2984D21D5ddb0D82767FD8a9C4CE8Eec2F",
+  "basketLib": "0xeE7FC703f84AE2CE30475333c57E56d3A7D3AdBC",
+  "facadeWrite": "0x3eD9C756163d5973013a27159003BA64B0F14172",
+  "deployer": "0x674B9565989852E068Cb46Bf5F1fe86F326c9a7f",
+  "rsrAsset": "0xa1c36F2e894C4d60BdFed884f966Cb8FAfAD48aD",
+  "implementations": {
+    "main": "0x62BD44b05542bfF1E59A01Bf7151F533e1c9C12c",
+    "trading": {
+      "gnosisTrade": "0x44a42A0F14128E81a21c5fc4322a9f91fF83b4Ee",
+      "dutchTrade": "0x845B8b0a1c6DB8318414d708Da25fA28d4a0dc81"
+    },
+    "components": {
+      "assetRegistry": "0xc60a7Cd6fce24d0c3637A1dCBC8B0f9A9BFF6a7c",
+      "backingManager": "0x784955641292b0014BC9eF82321300f0b6C7E36d",
+      "basketHandler": "0xE433673648c94FEC0706E5AC95d4f4097f58B5fb",
+      "broker": "0x591529f039Ba48C3bEAc5090e30ceDDcb41D0EaA",
+      "distributor": "0x14dCbb5034F176cDB89573983F7af082EB51e81C",
+      "furnace": "0x2204EC97D31E2C9eE62eaD9e6E2d5F7712D3f1bF",
+      "rsrTrader": "0xDf73Cd789422040182b0C24a8b2C97bbCbba3263",
+      "rTokenTrader": "0xDf73Cd789422040182b0C24a8b2C97bbCbba3263",
+      "rToken": "0x1D94290F82D0B417B088d9F5dB316B11C9cf220C",
+      "stRSR": "0xF4493581D52671a9E04d693a68ccc61853bceEaE"
+    }
+  }
+}
