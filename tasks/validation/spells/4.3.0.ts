@@ -20,7 +20,7 @@ const SPELL_4_3_0: { [network: string]: string } = {
 }
 
 // The tradingDelay proposed in the 4.3.0 RFC. Each community chooses its own.
-const NEW_TRADING_DELAY = 1296000 // {s} 15 days
+const NEW_TRADING_DELAY = 1382400 // {s} 16 days, 2 governance cycles
 
 // RTokenAssets that integrations read directly instead of looking up in the AssetRegistry.
 // They must keep pricing correctly after the upgrade.
