@@ -12,17 +12,15 @@ import { proposal_4_3_0 } from '../proposals/4_3_0'
 import { Upgrade4_3_0 } from '#/typechain'
 import { Proposal } from '#/utils/subgraph'
 import { SignerWithAddress } from '@nomiclabs/hardhat-ethers/signers'
-import {
-  getDeploymentFile,
-  getDeploymentFilename,
-  IDeployments,
-} from '../../../scripts/deployment/common'
 
-const VERSION_4_3_0_HASH = '0xdef94dbdd8411ae515cefcb56b153df454453010a1f4c881b3daa7ed18db793a'
-const DEFAULT_ADMIN_ROLE = '0x0000000000000000000000000000000000000000000000000000000000000000'
+// Deployed Upgrade4_3_0 spells
+const SPELL_4_3_0: { [network: string]: string } = {
+  mainnet: '0x2Ac8418D6479Ac86CAe88d321b7DceA47b6B41D8',
+  base: '0x442f8fc98e3cc6B3d49a66f9858Ac9B6e70Dad3e',
+}
 
-// Test value, to check the spell sets it. Each community chooses its own.
-const NEW_TRADING_DELAY = 86400 // {s} 1 day
+// The tradingDelay proposed in the 4.3.0 RFC. Each community chooses its own.
+const NEW_TRADING_DELAY = 1296000 // {s} 15 days
 
 // RTokenAssets that integrations read directly instead of looking up in the AssetRegistry.
 // They must keep pricing correctly after the upgrade.
@@ -32,65 +30,15 @@ const PINNED_RTOKEN_ASSETS: { [rToken: string]: string[] } = {
   '0xE72B141DF173b999AE7c1aDcbF60Cc9833Ce56a8': ['0x3f11C47E7ed54b24D7EFC222FD406d8E1F49Fb69'],
 }
 
-// TODO remove after 4.3.0 is registered and its assets are whitelisted
-// Registers the deployed 4.3.0 Deployer, whitelists the RToken's current assets for 4.3.0, and
-// settles any open trades, which would otherwise block the spell
+// Settles any open trades, which would otherwise block the spell
 const setup_4_3_0 = async (hre: HardhatRuntimeEnvironment, deployment: RTokenDeployment) => {
   const rToken = await hre.ethers.getContractAt('RTokenP1', deployment.rToken)
   const main = await hre.ethers.getContractAt('MainP1', await rToken.main())
-  const versionRegistry = await hre.ethers.getContractAt(
-    'VersionRegistry',
-    await main.versionRegistry()
-  )
-  const assetPluginRegistry = await hre.ethers.getContractAt(
-    'AssetPluginRegistry',
-    await main.assetPluginRegistry()
-  )
-  const roleRegistry = await hre.ethers.getContractAt(
-    'RoleRegistry',
-    await versionRegistry.roleRegistry()
-  )
-  const registryOwner = await roleRegistry.getRoleMember(DEFAULT_ADMIN_ROLE, 0)
-
-  // Register the deployed 4.3.0 Deployer
-  if ((await versionRegistry.deployments(VERSION_4_3_0_HASH)) == hre.ethers.constants.AddressZero) {
-    const network = useEnv('FORK_NETWORK').toLowerCase()
-    const deployments = <IDeployments>(
-      getDeploymentFile(getDeploymentFilename(network === 'base' ? 8453 : 1, `${network}-4.3.0`))
-    )
-    const deployer = await hre.ethers.getContractAt('DeployerP1', deployments.deployer)
-    if ((await deployer.version()) != '4.3.0') throw new Error('deployer is not 4.3.0')
-
-    await whileImpersonating(hre, registryOwner, async (signer) => {
-      await versionRegistry.connect(signer).registerVersion(deployer.address)
-    })
-    console.log(`Registered 4.3.0 deployer: ${deployer.address}`)
-  }
-
-  // Whitelist the RToken's current assets for 4.3.0
   const assetRegistry = await hre.ethers.getContractAt(
     'AssetRegistryP1',
     await main.assetRegistry()
   )
-  const [erc20s, assets] = await assetRegistry.getRegistry()
-  const toWhitelist: string[] = []
-  for (let i = 0; i < assets.length; i++) {
-    if (erc20s[i] == rToken.address) continue
-    if (await assetPluginRegistry.isDeprecated(assets[i])) continue // unregistered by proposal
-    if (!(await assetPluginRegistry.isValidAsset(VERSION_4_3_0_HASH, assets[i]))) {
-      toWhitelist.push(assets[i])
-    }
-  }
-  if (toWhitelist.length > 0) {
-    await whileImpersonating(hre, registryOwner, async (signer) => {
-      await assetPluginRegistry.connect(signer).updateAssetsByVersion(
-        VERSION_4_3_0_HASH,
-        toWhitelist,
-        toWhitelist.map(() => true)
-      )
-    })
-    console.log(`Whitelisted ${toWhitelist.length} assets for 4.3.0`)
-  }
+  const [erc20s] = await assetRegistry.getRegistry()
 
   // Settle open trades, which would finish before the proposal executes
   for (const traderAddr of [
@@ -205,13 +153,7 @@ task('4.3.0', 'Upgrade to 4.3.0').setAction(async (_, hre) => {
 
     await setup_4_3_0(hre, deployment)
 
-    // TODO remove and replace with canonical spell address after deployment
-    let spell: Upgrade4_3_0
-    {
-      const UpgradeFactory = await hre.ethers.getContractFactory('Upgrade4_3_0')
-      spell = await UpgradeFactory.deploy(network !== 'base')
-      await spell.deployed()
-    }
+    const spell = <Upgrade4_3_0>await hre.ethers.getContractAt('Upgrade4_3_0', SPELL_4_3_0[network])
 
     const anastasius = await hre.ethers.getContractAt('Governance', deployment.governor)
     const result = await proposal_4_3_0(
