@@ -37,7 +37,7 @@ For a much more detailed explanation of the economic design, including an hour-l
 | Implementation Contracts | Address                                                                                                               |
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | tradingLib               | [0xa54544C6C36C0d776cc4F04EBB847e0BB3A11ea2](https://etherscan.io/address/0xa54544C6C36C0d776cc4F04EBB847e0BB3A11ea2) |
-| facade                   | [0x2C7ca56342177343A2954C250702Fd464f4d0613](https://etherscan.io/address/0x2C7ca56342177343A2954C250702Fd464f4d0613) |
+| facade                   | [0x9d49b363d492725412bf8350bBb525B7a80a7470](https://etherscan.io/address/0x9d49b363d492725412bf8350bBb525B7a80a7470) |
 | facadeWriteLib           | [0xDf73Cd789422040182b0C24a8b2C97bbCbba3263](https://etherscan.io/address/0xDf73Cd789422040182b0C24a8b2C97bbCbba3263) |
 | facadeWrite              | [0x1D94290F82D0B417B088d9F5dB316B11C9cf220C](https://etherscan.io/address/0x1D94290F82D0B417B088d9F5dB316B11C9cf220C) |
 | deployer                 | [0x2204EC97D31E2C9eE62eaD9e6E2d5F7712D3f1bF](https://etherscan.io/address/0x2204EC97D31E2C9eE62eaD9e6E2d5F7712D3f1bF) |

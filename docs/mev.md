@@ -15,9 +15,9 @@ MEV searchers can arb an RToken's issuance/redemption price against the broader 
 
 A challenge that anyone building on top of the protocol will face is that underlying rates move between the time the tx is constructed and when it is executed on-chain. To get the tightest possible quote, you can execute a static call against the Facade address for your chain using the below interface:
 
-- Mainnet: https://etherscan.io/address/0x2C7ca56342177343A2954C250702Fd464f4d0613
-- Base: https://basescan.org/address/0xEb2071e9B542555E90E6e4E1F83fa17423583991
-- Arbitrum: https://arbiscan.io/address/0x387A0C36681A22F728ab54426356F4CAa6bB48a9
+- Mainnet: https://etherscan.io/address/0x9d49b363d492725412bf8350bBb525B7a80a7470
+- Base: https://basescan.org/address/0xE41416d8dC94ac1F6d12282d6D46B714F39a87d9
+- Arbitrum: https://arbiscan.io/address/0xb48a407e225b4764fD3BCc2a2329fF7745af7e64
 
 ```solidity
 function issue(address rToken, uint256 amount)
